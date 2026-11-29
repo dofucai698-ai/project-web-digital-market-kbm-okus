@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OKUS MARKET — Digital Market KBM OKUS Lampung | Makanan Khas &amp; UMKM OKU Selatan</title>
-  <meta name="description" content="OKUS MARKET adalah platform digital market resmi KBM OKUS Lampung untuk mempromosikan katalog jajanan, makanan khas, kopi Danau Ranau, rempah, dan produk UMKM Kabupaten OKU Selatan." />
-  <meta name="keywords" content="OKUS Market, KBM OKUS Lampung, Makanan Khas OKU Selatan, Kopi Ranau, Lemang Bambu, Sambal Tempoyak, UMKM Muaradua, Danau Ranau" />
+  <title>KOL STORE — Digital Market UMKM &amp; Kopi Robusta Asli OKU Selatan</title>
+  <meta name="description" content="KOL STORE adalah platform pasar digital terpadu untuk mempromosikan Kopi Robusta Asli OKU Selatan, kuliner khas daerah, jajanan tradisional, dan produk kreatif UMKM Kabupaten Ogan Komering Ulu Selatan." />
+  <meta name="keywords" content="KOL STORE, KBM OKUS Lampung, Kopi Robusta OKU Selatan, Robusta Asli OKU Selatan, Makanan Khas OKUS, Danau Ranau, Lemang Bambu, Tempoyak, Kemplang Tunu, UMKM Muaradua" />
 
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
@@ -21,26 +21,38 @@
     <div class="container topbar-inner">
       <div class="topbar-left">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span><strong>OKUS MARKET</strong> — Digital Market Resmi Komunitas <strong>KBM OKUS Lampung</strong></span>
+        <span><strong>KOL STORE</strong> — Platform Digital Resmi Pemberdayaan UMKM <strong>Kabupaten OKU Selatan</strong></span>
       </div>
       <div class="topbar-right">
-        <span class="topbar-chip">📍 Muaradua • Danau Ranau • Lampung</span>
+        <span class="topbar-chip">📍 OKU Selatan • Danau Ranau • Muaradua • Lampung</span>
+        <a href="#katalog" class="topbar-link">Katalog Produk</a>
+        <span class="sep" aria-hidden="true">•</span>
+        <a href="#robusta-okus" class="topbar-link">Robusta OKU Selatan</a>
+        <span class="sep" aria-hidden="true">•</span>
         <a href="#profil-penjual" class="topbar-link">Mitra UMKM</a>
         <span class="sep" aria-hidden="true">•</span>
-        <a href="#profil-okus" class="topbar-link">Tentang KBM OKUS</a>
-        <span class="sep" aria-hidden="true">•</span>
-        <a href="https://wa.me/6281270008899?text=Halo%20Admin%20OKUS%20MARKET%20KBM%20OKUS%20Lampung,%20saya%20ingin%20bertanya" target="_blank" rel="noopener noreferrer" class="topbar-link topbar-wa">
+        <a href="https://wa.me/6281270008899?text=Halo%20Admin%20KOL%20STORE,%20saya%20ingin%20bertanya%20seputar%20produk%20dan%20layanan" target="_blank" rel="noopener noreferrer" class="topbar-link topbar-wa">
           Bantuan WA: 0812-7000-8899
         </a>
       </div>
     </div>
   </aside>
 
+  <!-- Admin Active Session Banner (Shown ONLY if logged in) -->
+  <div class="admin-session-bar hidden" id="adminActiveBar">
+    <div class="container admin-session-inner">
+      <span>👑 <strong>Sesi Admin Aktif:</strong> Anda sedang masuk sebagai Administrator KOL STORE.</span>
+      <div class="admin-session-links">
+        <a href="admin.html" class="btn-session-dash">Buka Admin Dashboard →</a>
+      </div>
+    </div>
+  </div>
+
   <!-- Sticky Main Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <!-- Brand Logo -->
-      <a href="#" class="brand" aria-label="Beranda OKUS MARKET KBM OKUS Lampung">
+      <a href="index.html" class="brand" aria-label="Beranda KOL STORE">
         <span class="brand-logo" aria-hidden="true">
           <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect width="44" height="44" rx="12" fill="#064E3B"/>
@@ -51,17 +63,18 @@
           </svg>
         </span>
         <span class="brand-text">
-          <span class="brand-title">OKUS <span class="gold-text">MARKET</span></span>
-          <small class="brand-sub">KBM OKUS LAMPUNG</small>
+          <span class="brand-title">KOL <span class="gold-text">STORE</span></span>
+          <small class="brand-sub">DIGITAL MARKET OKU SELATAN</small>
         </span>
       </a>
 
-      <!-- Desktop Nav Links -->
+      <!-- Desktop Nav Links (Clean visitor view - no admin links) -->
       <nav class="nav-desktop" aria-label="Navigasi Utama">
         <a href="#beranda" class="nav-item active">Beranda</a>
         <a href="#kategori" class="nav-item">Kategori</a>
         <a href="#katalog" class="nav-item">Katalog Produk</a>
-        <a href="#profil-penjual" class="nav-item">Mitra Penjual</a>
+        <a href="#robusta-okus" class="nav-item">Robusta OKU Selatan</a>
+        <a href="#profil-penjual" class="nav-item">Mitra UMKM</a>
         <a href="#profil-okus" class="nav-item">Tentang OKUS</a>
       </nav>
 
@@ -75,8 +88,8 @@
           <input
             type="search"
             id="searchInput"
-            placeholder="Cari kopi ranau, lemang, kemplang, sambal tempoyak..."
-            aria-label="Cari produk jajanan dan UMKM OKUS"
+            placeholder="Cari kopi robusta, lemang bambu, tempoyak, kemplang..."
+            aria-label="Cari produk di KOL STORE"
             autocomplete="off"
           />
           <button type="button" class="btn-clear-search hidden" id="clearSearchBtn" aria-label="Hapus kata kunci">&times;</button>
@@ -86,11 +99,13 @@
 
       <!-- Header Actions -->
       <div class="header-actions">
-        <button type="button" class="btn btn-gold btn-sm" id="openSellModalBtn" title="Daftarkan UMKM atau Produk Baru">
+        <!-- Button opens UMKM registration application modal (for review by admin) -->
+        <button type="button" class="btn btn-gold btn-sm" id="openUmkmModalBtn" title="Daftarkan UMKM Anda ke KOL STORE">
           <span aria-hidden="true">＋</span>
           <span>Daftar UMKM</span>
         </button>
 
+        <!-- Shopping Cart Button -->
         <button type="button" class="btn-cart" id="openCartBtn" aria-label="Buka keranjang belanja">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M6 6h15l-1.5 9h-12z"/>
@@ -98,12 +113,11 @@
             <circle cx="18" cy="20" r="1.5"/>
             <path d="M6 6L5 3H2"/>
           </svg>
-          <span class="cart-text">Keranjang</span>
-          <span class="cart-badge" id="cartCountBadge">0</span>
+          <span class="cart-badge hidden" id="cartCount">0</span>
         </button>
 
         <!-- Mobile Menu Toggle Button -->
-        <button type="button" class="mobile-toggle" id="mobileToggleBtn" aria-label="Buka menu navigasi" aria-expanded="false">
+        <button type="button" class="btn-menu-toggle" id="menuToggleBtn" aria-label="Buka menu navigasi ponsel">
           <span class="bar"></span>
           <span class="bar"></span>
           <span class="bar"></span>
@@ -111,38 +125,44 @@
       </div>
     </div>
 
-    <!-- Mobile Nav Dropdown -->
-    <div class="mobile-nav hidden" id="mobileNav">
-      <div class="container mobile-nav-inner">
-        <form class="mobile-search-form" id="mobileSearchForm">
-          <input type="search" id="mobileSearchInput" placeholder="Cari jajanan, kopi, kemplang..." aria-label="Cari produk" />
+    <!-- Mobile Navigation Drawer -->
+    <div class="nav-mobile-drawer hidden" id="mobileDrawer">
+      <div class="mobile-search-wrap">
+        <form class="search-form-mobile" id="mobileSearchForm">
+          <input type="search" id="mobileSearchInput" placeholder="Cari kopi robusta, lemang, kemplang..." />
           <button type="submit" class="btn-search-mobile">Cari</button>
         </form>
-        <div class="mobile-links">
-          <a href="#beranda" class="mobile-link">🏠 Beranda</a>
-          <a href="#kategori" class="mobile-link">🏷️ Kategori Produk</a>
-          <a href="#katalog" class="mobile-link">🛒 Katalog Produk OKUS</a>
-          <a href="#profil-penjual" class="mobile-link">🏪 Mitra Penjual / Toko UMKM</a>
-          <a href="#profil-okus" class="mobile-link">📖 Tentang OKUS MARKET</a>
-          <a href="#faq" class="mobile-link">❓ Cara Pemesanan</a>
-        </div>
-        <div class="mobile-actions">
-          <button type="button" class="btn btn-gold btn-full" id="mobileOpenSellBtn">＋ Daftarkan Produk UMKM</button>
-        </div>
+      </div>
+      <nav class="nav-mobile-links">
+        <a href="#beranda" class="mobile-nav-item">Beranda</a>
+        <a href="#kategori" class="mobile-nav-item">Kategori Pilihan</a>
+        <a href="#katalog" class="mobile-nav-item">Katalog Produk</a>
+        <a href="#robusta-okus" class="mobile-nav-item">Robusta OKU Selatan</a>
+        <a href="#profil-penjual" class="mobile-nav-item">Mitra UMKM</a>
+        <a href="#profil-okus" class="mobile-nav-item">Tentang OKUS</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <button type="button" class="btn btn-gold btn-full" id="mobileOpenUmkmBtn">
+          <span>Daftarkan Usaha UMKM Anda</span>
+        </button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- =============================================================== -->
+    <!-- HERO SECTION: DANAU RANAU CINEMATIC BACKGROUND & IDENTITY -->
+    <!-- =============================================================== -->
     <section class="hero" id="beranda">
-      <div class="hero-bg-pattern" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <!-- Hero Text -->
+      <div class="hero-bg-overlay" aria-hidden="true"></div>
+      <div class="container hero-inner">
         <div class="hero-content">
-          <div class="hero-badge">
-            <span class="gold-dot"></span>
-            <span>Digital Market KBM OKUS Lampung</span>
+          <div class="hero-kicker-wrap">
+            <span class="hero-kicker-badge">
+              <span class="star-icon">★</span>
+              Official Digital Market OKU Selatan
+            </span>
+            <span class="hero-kicker-sub">Menghubungkan UMKM Daerah ke Seluruh Nusantara</span>
           </div>
 
           <h1 class="hero-title">
@@ -150,130 +170,99 @@
           </h1>
 
           <p class="hero-description">
-            Jelajahi kelezatan kuliner tradisional, sedapnya <strong>Kopi Robusta Danau Ranau</strong>, gurihnya kemplang tunu Muaradua, sambal tempoyak durian, hingga kriya sulam emas asli Kabupaten Ogan Komering Ulu Selatan. Pesan langsung ke <strong>WhatsApp penjual</strong> dengan mudah, aman, dan tanpa biaya perantara.
+            Selamat datang di <strong>KOL STORE</strong>, platform digital terpadu yang mempromosikan produk unggulan daerah. Jelajahi kenikmatan <strong>Kopi Robusta Asli OKU Selatan</strong>, lembutnya lemang bambu bakar Muaradua, gurihnya kemplang tunu panggang, sambal tempoyak durian asli, hingga seni kerajinan tangan sulam emas berlatar keindahan megah Danau Ranau. Pesan langsung ke <strong>WhatsApp penjual</strong> secara mudah, aman, dan tanpa biaya perantara.
           </p>
 
           <div class="hero-cta-group">
             <a href="#katalog" class="btn btn-primary btn-lg">
               <span>Jelajahi Katalog Produk</span>
-              <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true">
-                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
-              </svg>
+              <span aria-hidden="true">→</span>
             </a>
-            <a href="#profil-penjual" class="btn btn-secondary btn-lg">
-              <span>Profil Mitra UMKM</span>
+            <a href="#robusta-okus" class="btn btn-secondary btn-lg">
+              <span>☕ Robusta OKU Selatan</span>
             </a>
           </div>
 
-          <!-- Trust Badges -->
+          <!-- Trust Strip -->
           <div class="trust-strip">
             <div class="trust-item">
               <span class="trust-icon">🌿</span>
               <div>
                 <strong>100% Produk Asli OKUS</strong>
-                <small>Bahan alam Ranau &amp; Muaradua</small>
+                <small>Hasil alam &amp; kuliner lokal pilihan</small>
               </div>
             </div>
             <div class="trust-item">
               <span class="trust-icon">💬</span>
               <div>
-                <strong>Pesan via WhatsApp</strong>
-                <small>Terhubung langsung ke UMKM</small>
+                <strong>Direct Order WhatsApp</strong>
+                <small>Transaksi transparan ke penjual</small>
               </div>
             </div>
             <div class="trust-item">
               <span class="trust-icon">🤝</span>
               <div>
-                <strong>Binaan KBM OKUS</strong>
-                <small>Kurasi mutu &amp; higienis</small>
+                <strong>Pemberdayaan UMKM</strong>
+                <small>Dukungan langsung ekonomi rakyat</small>
               </div>
-            </div>
-          </div>
-
-          <!-- Hero Metrics -->
-          <div class="hero-metrics">
-            <div class="metric-box">
-              <strong id="metricProductsCount">16+</strong>
-              <span>Produk Khas</span>
-            </div>
-            <div class="metric-box">
-              <strong id="metricSellersCount">8</strong>
-              <span>Mitra UMKM Binaan</span>
-            </div>
-            <div class="metric-box">
-              <strong>7</strong>
-              <span>Kecamatan di OKUS</span>
-            </div>
-            <div class="metric-box">
-              <strong>4.9 ★</strong>
-              <span>Kepuasan Pembeli</span>
             </div>
           </div>
         </div>
 
-        <!-- Hero Card & Visual -->
+        <!-- Hero Visual Spotlight -->
         <div class="hero-visual">
           <div class="hero-card">
             <div class="hero-image-wrap">
               <img
                 src="assets/hero-market.jpg"
-                alt="Produk Khas dan UMKM Danau Ranau OKU Selatan"
+                alt="Pemandangan Danau Ranau dan Gunung Seminung OKU Selatan"
                 class="hero-card-img"
               />
               <div class="hero-overlay-tag">
                 <span class="star-icon">⭐</span>
-                <span>Produk Unggulan Danau Ranau</span>
+                <span>Identitas Keindahan OKU Selatan</span>
               </div>
             </div>
 
             <div class="hero-card-body">
               <div class="hero-card-title-row">
                 <div>
-                  <h3 class="hero-card-title">Kopi Ranau &amp; Kuliner Legendaris</h3>
-                  <p class="hero-card-sub">Dari lereng Gunung Seminung &amp; Lembah Selabung</p>
+                  <h3 class="hero-card-title">Danau Ranau &amp; Hasil Bumi OKUS</h3>
+                  <p class="hero-card-sub">Destinasi wisata ikonik &amp; tanah perkebunan yang subur</p>
                 </div>
-                <span class="price-chip">Mulai Rp 25.000</span>
+                <span class="price-chip">Mulai Rp 20.000</span>
               </div>
 
               <!-- Floating highlight badges -->
               <div class="hero-features-list">
                 <div class="hero-feature-pill">
-                  <span class="badge-dot"></span>
-                  <span>Robusta Petik Merah Ranau</span>
+                  <span class="check-icon">✓</span>
+                  <span>Kopi Robusta Asli OKU Selatan Petik Merah</span>
                 </div>
                 <div class="hero-feature-pill">
-                  <span class="badge-dot"></span>
-                  <span>Lemang &amp; Tempoyak Asli</span>
+                  <span class="check-icon">✓</span>
+                  <span>Lemang Bambu Bakar Tradisional Selabung</span>
                 </div>
                 <div class="hero-feature-pill">
-                  <span class="badge-dot"></span>
-                  <span>Kriya Sulam Tapis &amp; Bambu</span>
+                  <span class="check-icon">✓</span>
+                  <span>Kemplang Tunu Panggang Abu Ikan Muaradua</span>
                 </div>
               </div>
 
-              <div class="hero-card-footer">
-                <button type="button" class="btn btn-primary btn-full" id="heroQuickOrderBtn">
-                  <span>Lihat Produk Unggulan</span>
-                  <span aria-hidden="true">→</span>
-                </button>
+              <div class="hero-card-action">
+                <a href="#katalog" class="btn btn-gold btn-full">
+                  Lihat Seluruh Produk di Katalog
+                </a>
               </div>
             </div>
+          </div>
 
-            <!-- Floating visual chips -->
-            <div class="floating-badge badge-top-right">
-              <div class="badge-avatar">☕</div>
-              <div>
-                <strong>Ranau Highland</strong>
-                <small>Fine Robusta 1.000 mdpl</small>
-              </div>
-            </div>
-
-            <div class="floating-badge badge-bottom-left">
-              <div class="badge-avatar">✓</div>
-              <div>
-                <strong>Resmi Terverifikasi</strong>
-                <small>KBM OKUS – Lampung</small>
-              </div>
+          <!-- Decorative Floating Card -->
+          <div class="hero-floating-stat" aria-hidden="true">
+            <span class="float-icon">☕</span>
+            <div>
+              <strong id="heroCoffeeCount">Kopi Robusta OKUS</strong>
+              <small>Biji Sangrai, Bubuk &amp; Green Bean</small>
             </div>
           </div>
         </div>
@@ -282,53 +271,26 @@
 
     <!-- Value Propositions Section -->
     <section class="value-section">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="section-kicker">Mengapa OKUS MARKET?</span>
-          <h2 class="section-title">Solusi Belanja Produk Asli OKU Selatan yang Mudah &amp; Terpercaya</h2>
-          <p class="section-desc">OKUS MARKET dirancang oleh KBM OKUS Lampung untuk memajukan perekonomian daerah asal melalui digitalisasi tanpa perantara rumit.</p>
+      <div class="container value-grid">
+        <div class="value-card">
+          <div class="value-icon-box">🛡️</div>
+          <h3>Kurasi Kualitas Terpercaya</h3>
+          <p>Seluruh produk jajanan, makanan khas, dan kopi dikurasi langsung dari perajin dan petani terdaftar di Kabupaten OKU Selatan.</p>
         </div>
-
-        <div class="value-grid">
-          <div class="value-card">
-            <div class="value-icon-box icon-emerald">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-              </svg>
-            </div>
-            <h3>Otentik &amp; Khas Daerah</h3>
-            <p>Seluruh kuliner, kopi, dan kerajinan dibuat langsung oleh warga serta pelaku UMKM dari kecamatan-kecamatan di OKU Selatan dengan resep warisan.</p>
-          </div>
-
-          <div class="value-card">
-            <div class="value-icon-box icon-gold">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-              </svg>
-            </div>
-            <h3>Pesan Langsung ke WhatsApp</h3>
-            <p>Dukungan tombol pemesanan instan ke nomor WhatsApp penjual dengan format pesan terstruktur otomatis. Diskusi ongkir &amp; kustomisasi jadi lancar.</p>
-          </div>
-
-          <div class="value-card">
-            <div class="value-icon-box icon-emerald">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
-            </div>
-            <h3>Kurasi Mutu &amp; Higienis</h3>
-            <p>Setiap mitra UMKM diverifikasi oleh tim pengurus KBM OKUS Lampung agar standar rasa, kebersihan kemasan, dan kejujuran timbangan tetap terjaga.</p>
-          </div>
-
-          <div class="value-card">
-            <div class="value-icon-box icon-gold">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-              </svg>
-            </div>
-            <h3>Pemberdayaan Daerah</h3>
-            <p>Membeli di OKUS MARKET berarti Anda berpartisipasi nyata dalam memutar roda ekonomi masyarakat OKU Selatan serta membina pemuda mahasiswa daerah.</p>
-          </div>
+        <div class="value-card">
+          <div class="value-icon-box">📱</div>
+          <h3>Pemesanan WhatsApp Praktis</h3>
+          <p>Format pesan telah otomatis disiapkan rapi lengkap dengan rincian produk, alamat pengiriman, dan subtotal estimasi biaya.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon-box">💰</div>
+          <h3>Harga Asli Tanpa Biaya Tersembunyi</h3>
+          <p>Pembeli mendapatkan harga langsung dari produsen lokal tanpa komisi perantara yang memberatkan pembeli maupun penjual.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon-box">🌱</div>
+          <h3>Dampak Nyata Ekonomi Daerah</h3>
+          <p>Setiap transaksi di KOL STORE membantu menghidupkan roda ekonomi keluarga petani, pelaku UMKM, dan perajin pedesaan OKU Selatan.</p>
         </div>
       </div>
     </section>
@@ -341,16 +303,24 @@
             <span class="section-kicker">Kategori Pilihan</span>
             <h2 class="section-title">Eksplorasi Ragam Produk OKU Selatan</h2>
           </div>
-          <p class="section-desc">Pilih kategori untuk melihat katalog jajanan, makanan khas, minuman, hingga hasil kerajinan tangan lokal.</p>
+          <p class="section-desc">Pilih kategori untuk melihat katalog kopi unggulan, makanan pusaka, jajanan tradisional, hingga kriya lokal.</p>
         </div>
 
         <div class="category-cards-grid" id="categoryCardsGrid">
-          <!-- Populated dynamically / static fallback -->
+          <div class="category-card" data-cat-filter="Kopi Robusta OKU Selatan">
+            <div class="cat-card-icon">☕</div>
+            <div class="cat-card-info">
+              <h3>Kopi Robusta OKU Selatan</h3>
+              <p>Biji sangrai petik merah, bubuk murni siap seduh, dan green bean hasil kebun rakyat OKU Selatan.</p>
+              <span class="cat-link">Lihat Produk →</span>
+            </div>
+          </div>
+
           <div class="category-card" data-cat-filter="Makanan Khas OKUS">
             <div class="cat-card-icon">🍲</div>
             <div class="cat-card-info">
               <h3>Makanan Khas OKUS</h3>
-              <p>Lemang bambu bakar, tempoyak durian, ikan bakar Ranau, gulo puan legendaris.</p>
+              <p>Lemang bambu bakar, tempoyak durian, ikan mujair kumbang asap, dan gulo puan pusaka.</p>
               <span class="cat-link">Lihat Produk →</span>
             </div>
           </div>
@@ -359,25 +329,16 @@
             <div class="cat-card-icon">🍘</div>
             <div class="cat-card-info">
               <h3>Jajanan &amp; Camilan</h3>
-              <p>Kemplang panggang Muaradua, keripik pisang karamel, kemplang cuka terasi, dodol durian.</p>
-              <span class="cat-link">Lihat Produk →</span>
-            </div>
-          </div>
-
-          <div class="category-card" data-cat-filter="Kopi Ranau & Minuman">
-            <div class="cat-card-icon">☕</div>
-            <div class="cat-card-info">
-              <h3>Kopi Ranau &amp; Minuman</h3>
-              <p>Fine robusta petik merah Danau Ranau, arabika Seminung, gula semut aren murni.</p>
+              <p>Kemplang tunu panggang Muaradua, keripik pisang kepok madu, dodol durian legit.</p>
               <span class="cat-link">Lihat Produk →</span>
             </div>
           </div>
 
           <div class="category-card" data-cat-filter="Rempah & Hasil Alam">
-            <div class="cat-card-icon">🍯</div>
+            <div class="cat-card-icon">🌿</div>
             <div class="cat-card-info">
               <h3>Rempah &amp; Hasil Alam</h3>
-              <p>Madu sialang hutan rimba Bukit Barisan, lada hitam Kisam, minyak atsiri nilam.</p>
+              <p>Madu sialang liar Bukit Barisan, gula aren semut Mekakau Ilir, lada hitam butir pilihan.</p>
               <span class="cat-link">Lihat Produk →</span>
             </div>
           </div>
@@ -386,16 +347,16 @@
             <div class="cat-card-icon">🧵</div>
             <div class="cat-card-info">
               <h3>Kriya &amp; Souvenir</h3>
-              <p>Sulam benang emas motif Ranau, tapis khas Lamban, anyaman bakul bambu.</p>
+              <p>Kain selendang sulam benang emas motif Ranau, bakul bambu, kerajinan anyaman tangan.</p>
               <span class="cat-link">Lihat Produk →</span>
             </div>
           </div>
 
-          <div class="category-card" data-cat-filter="Produk Digital KBM">
-            <div class="cat-card-icon">⚡</div>
+          <div class="category-card" data-cat-filter="Layanan & Digital">
+            <div class="cat-card-icon">💻</div>
             <div class="cat-card-info">
-              <h3>Layanan &amp; Digital KBM</h3>
-              <p>Pulsa/kuota, token PLN, jasa desain kemasan stiker UMKM &amp; website katalog.</p>
+              <h3>Layanan &amp; Digital</h3>
+              <p>Desain kemasan produk UMKM, katalog digital, dan pelatihan digitalisasi pemuda daerah.</p>
               <span class="cat-link">Lihat Produk →</span>
             </div>
           </div>
@@ -403,120 +364,151 @@
       </div>
     </section>
 
-    <!-- Main Catalog Section -->
+    <!-- =============================================================== -->
+    <!-- DEDICATED SECTION: ROBUSTA ASLI OKU SELATAN (REQUIREMENT 8) -->
+    <!-- =============================================================== -->
+    <section class="robusta-section" id="robusta-okus">
+      <div class="container">
+        <!-- Section Header strictly per user specification -->
+        <div class="robusta-header">
+          <span class="robusta-kicker">KOMODITAS UNGGULAN DAERAH</span>
+          <h2 class="robusta-headline">ROBUSTA ASLI OKU SELATAN.</h2>
+          <p class="robusta-desc">
+            Kenikmatan kopi robusta dari tanah OKU Selatan. Menghadirkan karakter kopi lokal, aroma khas, dan potensi hasil perkebunan daerah yang layak dikenal lebih luas.
+          </p>
+        </div>
+
+        <!-- 4-Stage Photo Visual Gallery -->
+        <div class="robusta-gallery-grid">
+          <!-- Item 1: Green Bean -->
+          <div class="robusta-gallery-card">
+            <div class="gallery-image-wrap">
+              <img src="assets/kopi-green-bean.jpg" alt="Biji kopi robusta mentah green bean OKU Selatan" loading="lazy" />
+              <span class="gallery-pill">1. Green Bean</span>
+            </div>
+            <div class="gallery-card-body">
+              <h3>Biji Kopi Beras (Green Bean)</h3>
+              <p>Biji mentah petik merah hasil panen petani perkebunan rakyat OKU Selatan, disortir bersih dan dikeringkan secara alami.</p>
+            </div>
+          </div>
+
+          <!-- Item 2: Roasted Bean -->
+          <div class="robusta-gallery-card">
+            <div class="gallery-image-wrap">
+              <img src="assets/kopi-roasted-bean.jpg" alt="Biji kopi robusta sangrai roasted bean OKU Selatan" loading="lazy" />
+              <span class="gallery-pill">2. Roasted Bean</span>
+            </div>
+            <div class="gallery-card-body">
+              <h3>Biji Kopi Sangrai (Roasted Bean)</h3>
+              <p>Disangrai dengan profil medium-dark seimbang, mengeluarkan aroma cokelat karamel alami dan body mantap khas dataran tinggi OKUS.</p>
+            </div>
+          </div>
+
+          <!-- Item 3: Bubuk Kopi -->
+          <div class="robusta-gallery-card">
+            <div class="gallery-image-wrap">
+              <img src="assets/kopi-bubuk.jpg" alt="Bubuk kopi robusta halus siap seduh OKU Selatan" loading="lazy" />
+              <span class="gallery-pill">3. Bubuk Kopi</span>
+            </div>
+            <div class="gallery-card-body">
+              <h3>Kopi Bubuk Halus Siap Seduh</h3>
+              <p>Gilingan halus higienis dalam kemasan zipper pouch kedap udara, siap diseduh gaya tubruk klasik dengan krema keemasan pekat.</p>
+            </div>
+          </div>
+
+          <!-- Item 4: Kebun & Petani -->
+          <div class="robusta-gallery-card">
+            <div class="gallery-image-wrap">
+              <img src="assets/kebun-kopi-okus.jpg" alt="Perkebunan kopi dan petani di OKU Selatan" loading="lazy" />
+              <span class="gallery-pill">4. Perkebunan Rakyat</span>
+            </div>
+            <div class="gallery-card-body">
+              <h3>Perkebunan &amp; Petani OKU Selatan</h3>
+              <p>Dihasilkan dari kebun kopi rakyat yang dirawat dengan tradisi budidaya daerah dan dedikasi petani lokal OKU Selatan.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section CTA Actions -->
+        <div class="robusta-actions-banner">
+          <div class="robusta-banner-info">
+            <strong>Ingin Menikmati Kopi Robusta Asli OKU Selatan?</strong>
+            <p>Pilih kemasan biji sangrai, bubuk murni, atau green bean grosir langsung dari sentra petani.</p>
+          </div>
+          <div class="robusta-banner-btns">
+            <button type="button" class="btn btn-gold btn-lg" id="filterCoffeeBtn">
+              <span>Lihat Produk Kopi di Katalog</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <a href="https://wa.me/6281273441201?text=Halo%20Sentra%20Kopi%20Robusta%20OKU%20Selatan,%20saya%20ingin%20memesan%20kopi%20robusta%20asli" target="_blank" rel="noopener noreferrer" class="btn btn-outline-white btn-lg">
+              <span>💬 Tanya Petani Kopi</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- MAIN PRODUCT CATALOG SECTION (VISITOR ONLY: VIEW, SEARCH, ORDER) -->
+    <!-- =============================================================== -->
     <section class="catalog-section" id="katalog">
       <div class="container">
-        <!-- Section Header -->
-        <div class="section-header">
+        <!-- Catalog Header -->
+        <div class="catalog-header-wrap">
           <div>
-            <span class="section-kicker">Katalog Produk Terkurasi</span>
-            <h2 class="section-title">Etalase Jajanan, Makanan Khas &amp; UMKM OKUS</h2>
+            <span class="section-kicker">Katalog Resmi</span>
+            <h2 class="section-title">Semua Produk UMKM OKU Selatan</h2>
+            <p class="section-desc">Pilih produk, sesuaikan jumlah, lalu pesan langsung ke nomor WhatsApp penjual.</p>
           </div>
-          <div class="catalog-sort-box">
+
+          <!-- Quick Sort & Status Info -->
+          <div class="catalog-sort-wrap">
             <label for="sortSelect" class="sort-label">Urutkan:</label>
-            <select id="sortSelect" class="sort-select" aria-label="Urutkan produk katalog">
-              <option value="featured">✨ Unggulan &amp; Rekomendasi</option>
-              <option value="popular">🔥 Paling Laris (Terjual)</option>
-              <option value="price-asc">🏷️ Harga: Termurah</option>
-              <option value="price-desc">💎 Harga: Termahal</option>
-              <option value="rating">⭐ Rating Tertinggi</option>
+            <select id="sortSelect" class="sort-select" aria-label="Urutkan produk berdasarkan harga atau nama">
+              <option value="featured">Produk Unggulan</option>
+              <option value="price-asc">Harga: Terendah ke Tertinggi</option>
+              <option value="price-desc">Harga: Tertinggi ke Terendah</option>
+              <option value="name-asc">Nama: A ke Z</option>
+              <option value="newest">Terbaru Ditambahkan</option>
             </select>
           </div>
         </div>
 
-        <!-- Filter Controls -->
-        <div class="filter-wrapper">
-          <!-- Category Filter Bar -->
-          <div class="filter-row">
-            <span class="filter-label">Kategori:</span>
-            <div class="category-bar" id="categoryBar" role="tablist" aria-label="Filter kategori produk">
-              <button type="button" class="cat-chip active" data-category="all" role="tab" aria-selected="true">
-                Semua Produk <span class="chip-count" id="chipCountAll">0</span>
-              </button>
-              <button type="button" class="cat-chip" data-category="Makanan Khas OKUS" role="tab" aria-selected="false">
-                🍲 Makanan Khas
-              </button>
-              <button type="button" class="cat-chip" data-category="Jajanan & Camilan" role="tab" aria-selected="false">
-                🍘 Jajanan &amp; Camilan
-              </button>
-              <button type="button" class="cat-chip" data-category="Kopi Ranau & Minuman" role="tab" aria-selected="false">
-                ☕ Kopi Ranau
-              </button>
-              <button type="button" class="cat-chip" data-category="Rempah & Hasil Alam" role="tab" aria-selected="false">
-                🍯 Rempah &amp; Hasil Alam
-              </button>
-              <button type="button" class="cat-chip" data-category="Kriya & Souvenir" role="tab" aria-selected="false">
-                🧵 Kriya &amp; Souvenir
-              </button>
-              <button type="button" class="cat-chip" data-category="Produk Digital KBM" role="tab" aria-selected="false">
-                ⚡ Layanan Digital
-              </button>
-            </div>
-          </div>
-
-          <!-- Region / Kecamatan Filter -->
-          <div class="filter-row sub-filter">
-            <span class="filter-label">Asal Wilayah:</span>
-            <div class="region-pills" id="regionPills" role="group" aria-label="Filter wilayah kecamatan OKU Selatan">
-              <button type="button" class="pill-btn active" data-region="all">Semua Wilayah</button>
-              <button type="button" class="pill-btn" data-region="Banding Agung">📍 Danau Ranau / Banding Agung</button>
-              <button type="button" class="pill-btn" data-region="Muaradua">📍 Muaradua</button>
-              <button type="button" class="pill-btn" data-region="Buay Sandang Aji">📍 Buay Sandang Aji</button>
-              <button type="button" class="pill-btn" data-region="Mekakau Ilir">📍 Mekakau Ilir</button>
-              <button type="button" class="pill-btn" data-region="Muaradua Kisam">📍 Muaradua Kisam</button>
-              <button type="button" class="pill-btn" data-region="Lampung">📍 Cabang Lampung</button>
-            </div>
+        <!-- Category Tabs Filter -->
+        <div class="cat-tabs-wrapper">
+          <div class="cat-tabs" id="catTabs" role="tablist">
+            <button type="button" class="cat-tab active" data-category="all" role="tab" aria-selected="true">
+              Semua Produk (<span id="countAll">0</span>)
+            </button>
+            <button type="button" class="cat-tab" data-category="Kopi Robusta OKU Selatan" role="tab" aria-selected="false">
+              ☕ Kopi Robusta OKU Selatan (<span id="countKopi">0</span>)
+            </button>
+            <button type="button" class="cat-tab" data-category="Makanan Khas OKUS" role="tab" aria-selected="false">
+              🍲 Makanan Khas (<span id="countMakanan">0</span>)
+            </button>
+            <button type="button" class="cat-tab" data-category="Jajanan & Camilan" role="tab" aria-selected="false">
+              🍘 Jajanan &amp; Camilan (<span id="countJajanan">0</span>)
+            </button>
+            <button type="button" class="cat-tab" data-category="Rempah & Hasil Alam" role="tab" aria-selected="false">
+              🌿 Rempah &amp; Madu (<span id="countRempah">0</span>)
+            </button>
+            <button type="button" class="cat-tab" data-category="Kriya & Souvenir" role="tab" aria-selected="false">
+              🧵 Kriya &amp; Souvenir (<span id="countKriya">0</span>)
+            </button>
           </div>
         </div>
 
-        <!-- Meta Results Bar -->
-        <div class="results-meta">
-          <div class="meta-left">
-            <span id="resultsCount">Menampilkan 0 produk</span>
-            <span class="meta-query hidden" id="searchIndicator">
-              untuk pencarian "<strong id="searchQueryText"></strong>"
-            </span>
-          </div>
-          <button type="button" class="link-reset hidden" id="resetFiltersBtn">
-            <span aria-hidden="true">↺</span> Reset Semua Filter
-          </button>
+        <!-- Filter Status Bar -->
+        <div class="filter-status-bar hidden" id="filterStatusBar">
+          <span id="filterStatusText">Menampilkan hasil pencarian...</span>
+          <button type="button" class="btn-reset-filters" id="resetFiltersBtn">Reset Filter</button>
         </div>
 
-        <!-- Product Grid -->
-        <div class="product-grid" id="productGrid" aria-live="polite">
-          <!-- Populated by app.js -->
-        </div>
-
-        <!-- Empty State -->
-        <div class="empty-state hidden" id="emptyState">
-          <div class="empty-icon" aria-hidden="true">🔎</div>
-          <h3>Produk Tidak Ditemukan</h3>
-          <p>Tidak ada produk yang cocok dengan pencarian atau filter yang Anda pilih. Coba gunakan kata kunci lain atau tampilkan seluruh katalog.</p>
-          <button type="button" class="btn btn-primary" id="emptyResetBtn">Tampilkan Semua Produk OKUS</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Spotlight Banner Section: Danau Ranau Kopi & Kuliner -->
-    <section class="banner-spotlight">
-      <div class="container">
-        <div class="spotlight-card">
-          <div class="spotlight-content">
-            <span class="spotlight-kicker">Danau Ranau Heritage</span>
-            <h2>Kopi Robusta Petik Merah Danau Ranau &amp; Lemang Bambu</h2>
-            <p>
-              Tumbuh subur di tanah vulkanik sekeliling Gunung Seminung dengan ketinggian hingga 1.400 mdpl. Nikmati aroma khas karamel dan body tebal kopi Ranau ditemani lembut gurihnya lemang bambu bakar khas OKU Selatan.
-            </p>
-            <div class="spotlight-actions">
-              <button type="button" class="btn btn-gold btn-lg" id="spotlightOrderBtn" data-target-id="prod-kopi-ranau">
-                <span>Pesan Kopi Ranau via WhatsApp</span>
-                <span aria-hidden="true">→</span>
-              </button>
-              <a href="#profil-penjual" class="btn btn-outline-white btn-lg">Kenali Kelompok Tani</a>
-            </div>
-          </div>
-          <div class="spotlight-image">
-            <img src="assets/kopi-ranau.jpg" alt="Kopi Robusta Danau Ranau OKU Selatan" />
+        <!-- Product Grid (Visitor-only: Cards have no Edit or Delete buttons) -->
+        <div class="products-grid" id="productsGrid" aria-live="polite">
+          <div class="loading-state">
+            <div class="spinner-large"></div>
+            <p>Memuat katalog produk KOL STORE...</p>
           </div>
         </div>
       </div>
@@ -530,89 +522,57 @@
             <span class="section-kicker">Profil Penjual &amp; Mitra UMKM</span>
             <h2 class="section-title">Pelaku Usaha Lokal OKU Selatan</h2>
           </div>
-          <p class="section-desc">Hubungi langsung pengrajin dan pengusaha lokal binaan KBM OKUS. Beli langsung tanpa markup agen.</p>
+          <p class="section-desc">Hubungi langsung perajin, kelompok tani, dan produsen kuliner lokal. Beli langsung tanpa markup agen.</p>
         </div>
 
         <div class="sellers-grid" id="sellersGrid">
-          <!-- Populated dynamically by app.js -->
+          <!-- Injected via JavaScript from Verified Sellers -->
         </div>
       </div>
     </section>
 
-    <!-- About OKUS Market & KBM OKUS Lampung Section -->
+    <!-- About Section: Geografi OKUS & Danau Ranau Visual Context -->
     <section class="about-section" id="profil-okus">
-      <div class="container">
-        <div class="about-grid">
-          <div class="about-text-col">
-            <div class="about-badge">
-              <span class="gold-dot"></span>
-              <span>Tentang OKUS MARKET</span>
+      <div class="container about-grid">
+        <div class="about-content">
+          <span class="section-kicker">Potensi Daerah &amp; Identitas Budaya</span>
+          <h2 class="section-title">Pesona Kabupaten OKU Selatan</h2>
+          <p class="lead-text">
+            Kabupaten Ogan Komering Ulu Selatan (OKU Selatan) adalah surga bentang alam di ujung selatan Provinsi Sumatera Selatan dengan ibukota di <strong>Muaradua</strong>.
+          </p>
+          <p>
+            Ikon utama wilayah ini adalah <strong>Danau Ranau</strong>, danau vulkanik terluas kedua di Pulau Sumatera berlatar megah <strong>Gunung Seminung</strong> yang menjulang di perbatasan Sumatera Selatan dan Lampung. Danau Ranau menghadirkan panorama danau berair jernih, hawa sejuk berkabut, serta tanah vulkanik yang menumbuhkan perkebunan kopi robusta bermutu tinggi.
+          </p>
+          <div class="about-stats-strip">
+            <div class="about-stat-box">
+              <strong>125,9 km²</strong>
+              <small>Luas Danau Ranau</small>
             </div>
-            <h2 class="about-heading">
-              Menghubungkan Potensi Bumi Serasan Seandanan ke Pasar Digital
-            </h2>
-            <p class="about-lead">
-              <strong>OKUS MARKET</strong> adalah inisiatif gerakan ekonomi digital yang diprakarsai oleh <strong>Keluarga Besar Mahasiswa Ogan Komering Ulu Selatan (KBM OKUS) di Lampung</strong>.
-            </p>
-            <p>
-              Kabupaten OKU Selatan dengan ikon <strong>Danau Ranau</strong>, Gunung Seminung, dan Sungai Selabung menyimpan kekayaan komoditas kopi robusta unggul, kuliner pusaka yang khas, serta kerajinan tangan bermutu tinggi. Selama ini, para pengrajin dan pelaku UMKM rumahan menghadapi kendala akses pemasaran dan kemudahan transaksi daring.
-            </p>
-            <p>
-              Melalui platform OKUS MARKET, mahasiswa dan pemuda KBM OKUS Lampung hadir mendampingi digitalisasi produk, kurasi standar higienis, penyusunan katalog menarik, hingga integrasi pemesanan langsung ke <strong>WhatsApp penjual</strong>.
-            </p>
-
-            <div class="about-pillars">
-              <div class="pillar-box">
-                <div class="pillar-icon">🎯</div>
-                <div>
-                  <strong>Visi Kami</strong>
-                  <p>Menjadikan produk UMKM &amp; kuliner OKU Selatan dikenal luas serta berdaya saing di Sumatera dan Nusantara.</p>
-                </div>
-              </div>
-              <div class="pillar-box">
-                <div class="pillar-icon">🚀</div>
-                <div>
-                  <strong>Misi KBM OKUS</strong>
-                  <p>Membantu promosi gratis bagi UMKM lokal, memfasilitasi transaksi aman, dan mendidik pemuda mandiri wirausaha.</p>
-                </div>
-              </div>
+            <div class="about-stat-box">
+              <strong>1.888 mdpl</strong>
+              <small>Puncak Seminung</small>
             </div>
-
-            <div class="about-actions">
-              <button type="button" class="btn btn-primary" id="openAboutModalBtn">Baca Selengkapnya Profil KBM</button>
-              <a href="https://wa.me/6281270008899?text=Halo%20KBM%20OKUS%20Lampung,%20saya%20tertarik%20bermitra/kerjasama" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                Kolaborasi &amp; Kemitraan
-              </a>
+            <div class="about-stat-box">
+              <strong>19 Kec.</strong>
+              <small>Kabupaten OKU Selatan</small>
             </div>
           </div>
+          <div class="about-actions">
+            <button type="button" class="btn btn-primary" id="openAboutModalBtn">
+              <span>Pelajari Profil &amp; Potensi Daerah</span>
+            </button>
+            <a href="https://wa.me/6281270008899?text=Halo%20Admin%20KOL%20STORE,%20saya%20tertarik%20dengan%20produk%20dan%20potensi%20OKU%20Selatan" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Hubungi Pusat Informasi
+            </a>
+          </div>
+        </div>
 
-          <div class="about-visual-col">
-            <div class="about-image-card">
-              <img src="assets/umkm-kriya.jpg" alt="Pemberdayaan UMKM KBM OKUS Lampung" class="about-main-img" />
-              <div class="about-stat-overlay">
-                <div class="stat-highlight">
-                  <strong>100%</strong>
-                  <span>Diprakarsai Komunitas Pemuda Mahasiswa OKUS</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="about-contact-card">
-              <h4>Sekretariat &amp; Posko Layanan KBM OKUS</h4>
-              <ul class="contact-list-mini">
-                <li>
-                  <span class="icon">🏛️</span>
-                  <span><strong>Sekretariat Lampung:</strong> Jl. Gedong Meneng, Rajabasa, Kota Bandar Lampung</span>
-                </li>
-                <li>
-                  <span class="icon">🏞️</span>
-                  <span><strong>Posko OKU Selatan:</strong> Muaradua &amp; Dermaga Banding Agung, Danau Ranau</span>
-                </li>
-                <li>
-                  <span class="icon">📱</span>
-                  <span><strong>Call Center / WA:</strong> 0812-7000-8899</span>
-                </li>
-              </ul>
+        <div class="about-visual">
+          <div class="about-image-card">
+            <img src="assets/hero-market.jpg" alt="Pemandangan Danau Ranau dan Gunung Seminung OKU Selatan" class="about-img" />
+            <div class="about-image-caption">
+              <strong>Kawasan Danau Ranau &amp; Gunung Seminung</strong>
+              <small>Ikon pariwisata dan identitas visual alam Kabupaten OKU Selatan</small>
             </div>
           </div>
         </div>
@@ -622,51 +582,51 @@
     <!-- Testimonials Section -->
     <section class="testimonial-section">
       <div class="container">
-        <div class="section-header text-center">
-          <span class="section-kicker">Ulasan Pembeli</span>
-          <h2 class="section-title">Apa Kata Mereka Tentang OKUS MARKET?</h2>
-          <p class="section-desc">Pengalaman nyata para penikmat kuliner khas OKU Selatan dan kopi Danau Ranau.</p>
+        <div class="section-header center">
+          <span class="section-kicker">Testimoni Pembeli</span>
+          <h2 class="section-title">Apa Kata Mereka Tentang KOL STORE?</h2>
+          <p class="section-desc">Pengalaman nyata para perantau dan pencinta kuliner khas OKU Selatan.</p>
         </div>
 
-        <div class="testimonial-grid">
-          <div class="testi-card">
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
             <div class="testi-stars">★★★★★</div>
             <p class="testi-quote">
-              "Kopi Robusta Ranau petik merahnya harum banget! Begitu diseduh aromanya langsung semerbak cokelat karamel. Pesan via WhatsApp langsung dibalas sama Kang Ridwan, pengiriman ke Bandar Lampung cepat sekali."
+              "Kopi Robusta Asli OKU Selatan ini mantap sekali! Bodynya tebal, aromanya kuat khas kopi sumatera tanpa rasa asam berlebih. Pesan via WhatsApp langsung dikirim rapi ke Bandar Lampung."
             </p>
             <div class="testi-author">
-              <div class="testi-avatar">DR</div>
+              <div class="author-avatar">👨‍💼</div>
               <div>
-                <strong>Dimas Rahadian</strong>
-                <small>Penikmat Kopi, Bandar Lampung</small>
+                <strong>Dimas Anggara</strong>
+                <small>Penggemar Kopi Tubruk, Bandar Lampung</small>
               </div>
             </div>
           </div>
 
-          <div class="testi-card">
+          <div class="testimonial-card">
             <div class="testi-stars">★★★★★</div>
             <p class="testi-quote">
-              "Lemang bakar dan sambal tempoyaknya juara! Mengobati rindu kampung halaman di Muaradua. Packaging rapi, daun pisang masih wangi, dan rasanya otentik banget. Sukses terus untuk KBM OKUS Lampung!"
+              "Kangen banget lemang bambu bakar khas kampung halaman. Lewat KOL STORE bisa pesan langsung ke penjual di Muaradua, packing vakum aman sampai ke Jakarta dalam keadaan segar."
             </p>
             <div class="testi-author">
-              <div class="testi-avatar">SR</div>
+              <div class="author-avatar">👩‍💼</div>
               <div>
                 <strong>Siti Rahmawati</strong>
-                <small>Alumni OKUS di Metro Lampung</small>
+                <small>Warga Asal Muaradua di Jakarta Timur</small>
               </div>
             </div>
           </div>
 
-          <div class="testi-card">
+          <div class="testimonial-card">
             <div class="testi-stars">★★★★★</div>
             <p class="testi-quote">
-              "Kemplang tunu Mak Etek gurih renyah, cuka terasinya pedas asam mantap. Enak sekali bisa belanja langsung dari HP dan dukung UMKM ibu-ibu di Muaradua. Platformnya ringan dan gampang dipakai!"
+              "Kemplang tunu panggang dan sambal tempoyaknya bikin nagih! Senang sekali sekarang ada platform resmi yang memudahkan belanja oleh-oleh khas OKU Selatan."
             </p>
             <div class="testi-author">
-              <div class="testi-avatar">AW</div>
+              <div class="author-avatar">👨‍💻</div>
               <div>
-                <strong>Andi Wijaya</strong>
-                <small>Pengusaha Kuliner, Palembang</small>
+                <strong>Reza Pratama</strong>
+                <small>Mahasiswa Perantauan, Palembang</small>
               </div>
             </div>
           </div>
@@ -677,52 +637,51 @@
     <!-- FAQ Section -->
     <section class="faq-section" id="faq">
       <div class="container">
-        <div class="section-header text-center">
-          <span class="section-kicker">Bantuan &amp; Panduan</span>
-          <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
-          <p class="section-desc">Pelajari kemudahan berbelanja dan mendaftar sebagai mitra di OKUS MARKET.</p>
+        <div class="section-header center">
+          <span class="section-kicker">Pertanyaan Umum</span>
+          <h2 class="section-title">Seputar Pembelian &amp; Mitra UMKM</h2>
         </div>
 
         <div class="faq-accordion" id="faqAccordion">
-          <div class="faq-item">
-            <button type="button" class="faq-toggle" aria-expanded="false">
-              <span>Bagaimana cara memesan produk di OKUS MARKET?</span>
-              <span class="faq-arrow" aria-hidden="true">▼</span>
-            </button>
-            <div class="faq-content">
-              <p>Sangat mudah! Anda cukup klik tombol <strong>"Pesan via WA"</strong> pada produk yang diminati. Sistem otomatis menyusun format pesan lengkap ke nomor WhatsApp penjual. Anda juga bisa memasukkan beberapa item ke keranjang dan melakukan pemesanan gabungan.</p>
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Bagaimana cara memesan produk di KOL STORE?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Pilih produk yang Anda inginkan di katalog, klik tombol <strong>"Pesan via WhatsApp"</strong> atau tambahkan ke keranjang untuk memesan beberapa produk sekaligus. Sistem akan otomatis menyusun ringkasan pesanan dan mengarahkan Anda langsung ke obrolan WhatsApp penjual.</p>
             </div>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <button type="button" class="faq-toggle" aria-expanded="false">
-              <span>Apakah produk bisa dikirim ke luar daerah OKU Selatan?</span>
-              <span class="faq-arrow" aria-hidden="true">▼</span>
-            </button>
-            <div class="faq-content">
-              <p>Bisa! Untuk produk kering dan awet seperti Kopi Robusta Ranau, kemplang panggang, madu hutan, gula aren, dan keripik, penjual dapat mengirimkan ke seluruh Indonesia via JNE, J&amp;T, SiCepat, atau kurir travel lokal OKUS – Lampung – Palembang.</p>
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Apakah Kopi Robusta yang dijual benar-benar dari OKU Selatan?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Ya, 100% Kopi Robusta Asli dari hasil perkebunan rakyat di wilayah Kabupaten OKU Selatan. Kopi diproses dari biji pilihan petik merah oleh kelompok tani lokal dan disangrai secara higienis.</p>
             </div>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <button type="button" class="faq-toggle" aria-expanded="false">
-              <span>Metode pembayaran apa saja yang disediakan?</span>
-              <span class="faq-arrow" aria-hidden="true">▼</span>
-            </button>
-            <div class="faq-content">
-              <p>Mendukung pembayaran digital melalui <strong>QRIS</strong> (BCA, Mandiri, BRI, BSI, Gopay, OVO, Dana), Transfer Bank, dan <strong>COD (Cash on Delivery)</strong> untuk pengantaran wilayah terjangkau di Muaradua, Banding Agung, dan posko Bandar Lampung.</p>
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Apakah Danau Ranau adalah lokasi asal kopi?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Danau Ranau merupakan destinasi wisata ikonik dan identitas visual utama Kabupaten OKU Selatan. Kopi yang dipasarkan adalah <strong>Kopi Robusta Asli OKU Selatan</strong> yang dihasilkan dari tanah perkebunan subur masyarakat di berbagai wilayah kecamatan di Kabupaten OKU Selatan.</p>
             </div>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <button type="button" class="faq-toggle" aria-expanded="false">
-              <span>Bagaimana cara UMKM OKU Selatan mendaftar di OKUS MARKET?</span>
-              <span class="faq-arrow" aria-hidden="true">▼</span>
-            </button>
-            <div class="faq-content">
-              <p>Pelaku usaha dapat mengklik tombol <strong>"+ Daftar UMKM"</strong> di bagian atas situs atau menghubungi narahubung KBM OKUS via WhatsApp. Tim kami akan membantu mendata produk Anda secara gratis tanpa biaya registrasi.</p>
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Bagaimana pelaku UMKM OKU Selatan bisa mendaftar?</span>
+              <span class="faq-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Klik tombol <strong>"Daftar UMKM"</strong> pada menu atas dan isi formulir pendaftaran. Pengajuan Anda akan ditinjau oleh Admin KOL STORE dan dihubungi melalui WhatsApp untuk pendataan katalog resmi.</p>
             </div>
-          </div>
+          </details>
         </div>
       </div>
     </section>
@@ -732,13 +691,13 @@
       <div class="container cta-banner-inner">
         <div>
           <span class="cta-kicker">Pemberdayaan UMKM Daerah</span>
-          <h2>Punya Produk Khas OKU Selatan? Promosikan di Sini!</h2>
-          <p>Daftarkan produk Anda ke OKUS MARKET secara gratis. Dapatkan eksposur ke ribuan calon pembeli di Lampung, Sumsel, dan sekitarnya.</p>
+          <h2>Punya Usaha Produk Khas OKU Selatan? Daftarkan ke KOL STORE!</h2>
+          <p>Daftarkan produk Anda ke KOL STORE untuk mendapatkan eksposur ke ribuan calon pembeli di Lampung, Sumsel, dan sekitarnya.</p>
         </div>
         <div class="cta-buttons">
-          <button type="button" class="btn btn-gold btn-lg" id="bottomSellBtn">Daftarkan Produk Anda</button>
-          <a href="https://wa.me/6281270008899?text=Halo%20Admin%20KBM%20OKUS,%20saya%20ingin%20konsultasi%20pendaftaran%20UMKM" target="_blank" rel="noopener noreferrer" class="btn btn-outline-white btn-lg">
-            Konsultasi WhatsApp
+          <button type="button" class="btn btn-gold btn-lg" id="bottomUmkmBtn">Daftarkan Usaha Anda</button>
+          <a href="https://wa.me/6281270008899?text=Halo%20Admin%20KOL%20STORE,%20saya%20ingin%20konsultasi%20pendaftaran%20UMKM" target="_blank" rel="noopener noreferrer" class="btn btn-outline-white btn-lg">
+            Konsultasi WhatsApp Admin
           </a>
         </div>
       </div>
@@ -760,22 +719,19 @@
             </svg>
           </span>
           <div>
-            <strong class="footer-brand-name">OKUS MARKET</strong>
-            <span class="footer-brand-desc">Digital Market KBM OKUS Lampung</span>
+            <strong class="footer-brand-name">KOL STORE</strong>
+            <span class="footer-brand-desc">Digital Market Kabupaten OKU Selatan</span>
           </div>
         </div>
         <p class="footer-text">
-          Platform digital terpadu untuk mempromosikan katalog jajanan tradisional, makanan khas, kopi Danau Ranau, dan produk kreatif UMKM Kabupaten Ogan Komering Ulu Selatan.
+          Platform digital terpadu untuk mempromosikan Kopi Robusta Asli OKU Selatan, kuliner legendaris, jajanan tradisional, dan karya kreatif UMKM Kabupaten Ogan Komering Ulu Selatan.
         </p>
         <div class="footer-socials">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram KBM OKUS Lampung">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           </a>
-          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="TikTok OKUS Market">
+          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="TikTok">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
-          </a>
-          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="YouTube KBM OKUS">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="2" y="4" width="20" height="16" rx="4"/><polygon points="10 9 15 12 10 15 10 9"/></svg>
           </a>
           <a href="https://wa.me/6281270008899" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp Admin">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -785,277 +741,290 @@
 
       <!-- Col 2: Kategori Populer -->
       <div>
-        <h4 class="footer-title">Kategori Populer</h4>
+        <h4 class="footer-title">Kategori Unggulan</h4>
         <ul class="footer-links">
-          <li><a href="#katalog" data-quick-cat="Makanan Khas OKUS">Makanan Khas &amp; Lemang</a></li>
-          <li><a href="#katalog" data-quick-cat="Kopi Ranau & Minuman">Kopi Robusta Danau Ranau</a></li>
+          <li><a href="#katalog" data-quick-cat="Kopi Robusta OKU Selatan">Kopi Robusta Asli OKU Selatan</a></li>
+          <li><a href="#katalog" data-quick-cat="Makanan Khas OKUS">Makanan Khas &amp; Lemang Bambu</a></li>
           <li><a href="#katalog" data-quick-cat="Jajanan & Camilan">Kemplang Tunu &amp; Tempoyak</a></li>
           <li><a href="#katalog" data-quick-cat="Rempah & Hasil Alam">Madu Sialang &amp; Gula Aren</a></li>
           <li><a href="#katalog" data-quick-cat="Kriya & Souvenir">Sulam Tapis &amp; Anyaman</a></li>
         </ul>
       </div>
 
-      <!-- Col 3: Wilayah Layanan -->
+      <!-- Col 3: Wilayah Sentra UMKM -->
       <div>
-        <h4 class="footer-title">Wilayah UMKM</h4>
+        <h4 class="footer-title">Wilayah Sentra UMKM</h4>
         <ul class="footer-links">
-          <li><span>Banding Agung (Danau Ranau)</span></li>
-          <li><span>Muaradua &amp; Buay Rawan</span></li>
+          <li><span>Muaradua (Ibukota Kabupaten)</span></li>
+          <li><span>Banding Agung &amp; Danau Ranau</span></li>
           <li><span>Buay Sandang Aji &amp; Kisam</span></li>
           <li><span>Mekakau Ilir &amp; Simpang</span></li>
-          <li><span>Perwakilan KBM Bandar Lampung</span></li>
+          <li><span>Jaringan Mitra Perantauan Lampung</span></li>
         </ul>
       </div>
 
-      <!-- Col 4: Kontak & Posko -->
+      <!-- Col 4: Informasi Kontak -->
       <div>
         <h4 class="footer-title">Informasi &amp; Kontak</h4>
         <div class="footer-contact">
-          <p><strong>Sekretariat Mahasiswa:</strong><br/>KBM OKUS Lampung, Rajabasa, Bandar Lampung</p>
-          <p><strong>Posko Pusat OKUS:</strong><br/>Muaradua &amp; Danau Ranau, OKU Selatan</p>
+          <p><strong>Pusat Layanan KOL STORE:</strong><br/>Muaradua &amp; Banding Agung, OKU Selatan</p>
           <p><strong>WhatsApp Call Center:</strong><br/><a href="https://wa.me/6281270008899" target="_blank" rel="noopener noreferrer" class="contact-link">0812-7000-8899</a></p>
-          <p><strong>Email Komunitas:</strong><br/><a href="mailto:halo@okusmarket.id" class="contact-link">halo@okusmarket.id</a></p>
+          <p><strong>Email Dukungan:</strong><br/><a href="mailto:halo@kolstore.id" class="contact-link">halo@kolstore.id</a></p>
         </div>
       </div>
     </div>
 
-    <!-- Bottom Copyright -->
-    <div class="container footer-bottom">
-      <div class="footer-bottom-inner">
-        <span>© 2026 <strong>OKUS MARKET</strong> — Diprakarsai oleh Keluarga Besar Mahasiswa OKU Selatan di Lampung (KBM OKUS). Seluruh hak cipta dilindungi.</span>
+    <!-- Bottom Bar with discrete Admin Portal link (Requirement 2 & 7) -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <div>
+          <small>&copy; 2026 <strong>KOL STORE</strong>. Hak cipta dilindungi undang-undang. Platform digital market resmi Kabupaten Ogan Komering Ulu Selatan.</small>
+        </div>
         <div class="footer-bottom-links">
-          <a href="#profil-okus">Tentang Kami</a>
-          <span aria-hidden="true">•</span>
-          <a href="#faq">Panduan Belanja</a>
-          <span aria-hidden="true">•</span>
-          <a href="#profil-penjual">Daftar UMKM</a>
+          <a href="#beranda">Ke Atas ↑</a>
+          <span class="sep" aria-hidden="true">•</span>
+          <a href="login.html" class="footer-admin-link" title="Portal Masuk Administrator">Portal Pengelola</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Mobile Navigation Bar -->
-  <nav class="mobile-bottom-bar" aria-label="Navigasi Bawah">
-    <a href="#beranda" class="bottom-bar-item active">
-      <span class="icon">🏠</span>
-      <span>Beranda</span>
-    </a>
-    <a href="#katalog" class="bottom-bar-item">
-      <span class="icon">🛍️</span>
-      <span>Katalog</span>
-    </a>
-    <a href="#profil-penjual" class="bottom-bar-item">
-      <span class="icon">🏪</span>
-      <span>Toko UMKM</span>
-    </a>
-    <button type="button" class="bottom-bar-item" id="bottomBarCartBtn">
-      <span class="icon">🛒</span>
-      <span>Keranjang</span>
-      <span class="bottom-badge" id="bottomCartBadge">0</span>
-    </button>
-  </nav>
+  <!-- =============================================================== -->
+  <!-- MODALS SECTION -->
+  <!-- =============================================================== -->
 
-  <!-- Cart Drawer -->
-  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
-  <aside class="cart-drawer hidden" id="cartDrawer" aria-label="Keranjang Belanja OKUS MARKET" aria-hidden="true">
-    <div class="drawer-header">
-      <div class="drawer-header-title">
-        <h3>Keranjang Belanja</h3>
-        <small id="drawerSubtitle">0 item dipilih</small>
+  <!-- 1. Product Detail Modal (Visitor Only: View, Qty, Order WA, Add to Cart) -->
+  <div class="modal-backdrop hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalDetailTitle">
+    <div class="modal-card modal-lg">
+      <button type="button" class="icon-close modal-close" id="closeProductModalBtn" aria-label="Tutup rincian produk">&times;</button>
+      <div class="product-modal-grid">
+        <div class="product-modal-image-col">
+          <img src="" alt="" id="modalDetailImage" class="product-modal-main-img" />
+          <div class="product-modal-seller-card">
+            <span class="seller-badge-verify">✓ Mitra UMKM Terverifikasi</span>
+            <h4 id="modalDetailSellerName">Nama Toko / UMKM</h4>
+            <p id="modalDetailSellerLoc" class="modal-seller-loc">📍 Muaradua, OKU Selatan</p>
+            <p id="modalDetailSellerBio" class="modal-seller-bio">Profil penjual lokal...</p>
+          </div>
+        </div>
+
+        <div class="product-modal-info-col">
+          <span class="badge-cat" id="modalDetailCategory">Kategori</span>
+          <h2 id="modalDetailTitle" class="modal-prod-title">Nama Produk</h2>
+          <div class="modal-price-row">
+            <strong class="modal-price" id="modalDetailPrice">Rp 0</strong>
+            <span class="stock-tag" id="modalDetailStock">Stok Tersedia</span>
+          </div>
+
+          <div class="modal-desc-wrap">
+            <h4>Deskripsi Produk:</h4>
+            <p id="modalDetailDesc">Deskripsi detail produk...</p>
+          </div>
+
+          <!-- Quantity Counter -->
+          <div class="modal-qty-section">
+            <label class="qty-label" for="modalQtyVal">Jumlah Pesanan:</label>
+            <div class="qty-selector">
+              <button type="button" class="btn-qty" id="modalQtyMinus" aria-label="Kurangi jumlah">-</button>
+              <span class="qty-val" id="modalQtyVal">1</span>
+              <button type="button" class="btn-qty" id="modalQtyPlus" aria-label="Tambah jumlah">+</button>
+            </div>
+            <div class="subtotal-live">
+              <small>Subtotal Estimasi:</small>
+              <strong id="modalSubtotalLive">Rp 0</strong>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="modal-actions-grid">
+            <button type="button" class="btn btn-primary btn-lg" id="modalOrderWaBtn">
+              <span aria-hidden="true">💬</span>
+              <span>Pesan via WhatsApp</span>
+            </button>
+            <button type="button" class="btn btn-gold btn-lg" id="modalAddToCartBtn">
+              <span aria-hidden="true">🛒</span>
+              <span>Tambah ke Keranjang</span>
+            </button>
+          </div>
+
+          <div class="modal-share-row">
+            <button type="button" class="btn-share-link" id="modalShareBtn">
+              <span>🔗 Salin Link Produk</span>
+            </button>
+            <small class="text-muted">Transaksi langsung aman ke WhatsApp penjual</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Shopping Cart Drawer -->
+  <div class="cart-drawer-backdrop hidden" id="cartBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div class="cart-drawer-header">
+      <div class="cart-drawer-title-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+          <path d="M6 6h15l-1.5 9h-12z"/>
+          <circle cx="9" cy="20" r="1.5"/>
+          <circle cx="18" cy="20" r="1.5"/>
+          <path d="M6 6L5 3H2"/>
+        </svg>
+        <h3 id="cartDrawerTitle">Keranjang Belanja</h3>
       </div>
       <button type="button" class="icon-close" id="closeCartBtn" aria-label="Tutup keranjang belanja">&times;</button>
     </div>
 
-    <div class="drawer-body" id="cartItemsContainer">
-      <!-- Items populated by app.js -->
+    <div class="cart-drawer-body" id="cartItemsList">
+      <!-- Populated via JS -->
     </div>
 
-    <div class="drawer-footer" id="cartFooter">
-      <div class="summary-box">
-        <div class="summary-row">
-          <span>Subtotal Produk:</span>
-          <strong id="cartSubtotal">Rp 0</strong>
-        </div>
-        <div class="summary-row-note">
-          <small>💡 Pengiriman langsung dikoordinasikan via WhatsApp ke penjual atau kurir KBM OKUS.</small>
-        </div>
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-row">
+        <span>Total Estimasi (<span id="cartDrawerItemsCount">0</span> barang):</span>
+        <strong id="cartSubtotalVal">Rp 0</strong>
       </div>
-
-      <form class="checkout-form" id="checkoutForm">
-        <h4 class="checkout-heading">Form Data Pemesan</h4>
-        <div class="form-group">
-          <label for="buyerName">Nama Lengkap</label>
-          <input type="text" id="buyerName" required placeholder="Contoh: Budi Santoso" />
-        </div>
-        <div class="form-group">
-          <label for="buyerPhone">Nomor WhatsApp Aktif</label>
-          <input type="tel" id="buyerPhone" required placeholder="Contoh: 081234567890" />
-        </div>
-        <div class="form-group">
-          <label for="buyerAddress">Alamat / Kecamatan Pengiriman</label>
-          <input type="text" id="buyerAddress" required placeholder="Contoh: Muaradua / Banding Agung / Bandar Lampung" />
-        </div>
-        <div class="form-group">
-          <label for="paymentMethod">Metode Pembayaran</label>
-          <select id="paymentMethod">
-            <option value="QRIS OKUS MARKET (Semua E-Wallet & Bank)">QRIS OKUS MARKET (Semua Bank / E-Wallet)</option>
-            <option value="Transfer Bank (BRI / Mandiri / BSI)">Transfer Bank (BRI / Mandiri / BSI)</option>
-            <option value="COD / Bayar di Tempat (Area OKUS & Lampung Terjangkau)">COD / Bayar di Tempat</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="orderNotes">Catatan Pesanan (Opsional)</label>
-          <input type="text" id="orderNotes" placeholder="Misal: Tingkat pedas sedang, kemasan kardus rapat" />
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-full btn-checkout">
-          <span aria-hidden="true">💬</span>
-          <span>Kirim Pesanan Lengkap ke WhatsApp</span>
-        </button>
-      </form>
+      <p class="cart-note">Rincian pesanan akan otomatis disalin ke obrolan WhatsApp saat checkout.</p>
+      <button type="button" class="btn btn-primary btn-full btn-lg" id="checkoutCartBtn">
+        <span>Lanjutkan Pesanan via WhatsApp →</span>
+      </button>
     </div>
   </aside>
 
-  <!-- Product Detail Modal -->
-  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
-    <div class="modal-card modal-lg">
-      <button type="button" class="icon-close modal-close" id="closeDetailBtn" aria-label="Tutup detail produk">&times;</button>
-      <div class="detail-grid" id="detailContent">
-        <!-- Injected by app.js -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Seller Profile Modal -->
-  <div class="modal-backdrop hidden" id="sellerModal" role="dialog" aria-modal="true" aria-labelledby="sellerModalTitle">
-    <div class="modal-card modal-lg">
-      <button type="button" class="icon-close modal-close" id="closeSellerModalBtn" aria-label="Tutup profil toko">&times;</button>
-      <div id="sellerModalContent">
-        <!-- Injected by app.js -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Sell / Add Product Modal -->
-  <div class="modal-backdrop hidden" id="sellModal" role="dialog" aria-modal="true" aria-labelledby="sellTitle">
+  <!-- 3. UMKM Registration Proposal Modal (Visitor Proposal for Admin Review) -->
+  <div class="modal-backdrop hidden" id="umkmModal" role="dialog" aria-modal="true" aria-labelledby="umkmTitle">
     <div class="modal-card">
-      <button type="button" class="icon-close modal-close" id="closeSellBtn" aria-label="Tutup form daftarkan produk">&times;</button>
+      <button type="button" class="icon-close modal-close" id="closeUmkmModalBtn" aria-label="Tutup formulir pendaftaran UMKM">&times;</button>
       <div class="modal-header-block">
-        <span class="badge-gold">Mitra UMKM OKU Selatan</span>
-        <h3 id="sellTitle">Daftarkan Produk ke OKUS MARKET</h3>
-        <p>Produk Anda akan langsung terbit di katalog digital OKUS MARKET dan pembeli bisa menghubungi WhatsApp Anda.</p>
+        <span class="badge-gold">Kemitraan UMKM Daerah</span>
+        <h3 id="umkmTitle">Formulir Pendaftaran Mitra UMKM</h3>
+        <p>Ajukan usaha Anda untuk dipromosikan di KOL STORE. Data akan ditinjau langsung oleh Administrator resmi.</p>
       </div>
 
-      <form id="sellForm" class="sell-form">
+      <!-- Feedback Alert -->
+      <div class="form-alert hidden" id="umkmFormAlert" role="alert"></div>
+
+      <form id="umkmRegisterForm" class="sell-form" novalidate>
         <div class="form-group">
-          <label for="newProdName">Nama Produk Jajanan / Makanan / Kerajinan</label>
-          <input type="text" id="newProdName" required placeholder="Contoh: Kemplang Ikan Belida Super 250g" />
+          <label for="umkmBizName">Nama Toko / Usaha UMKM <span class="required-mark">*</span></label>
+          <input type="text" id="umkmBizName" required placeholder="Contoh: Dapur Selabung Berkah" />
         </div>
 
         <div class="form-row-2">
           <div class="form-group">
-            <label for="newProdCat">Kategori</label>
-            <select id="newProdCat">
+            <label for="umkmOwnerName">Nama Pemilik <span class="required-mark">*</span></label>
+            <input type="text" id="umkmOwnerName" required placeholder="Contoh: Ibu Nurhaliza" />
+          </div>
+          <div class="form-group">
+            <label for="umkmPhone">Nomor WhatsApp Aktif <span class="required-mark">*</span></label>
+            <input type="tel" id="umkmPhone" required placeholder="Contoh: 081273441201" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="umkmCategory">Kategori Produk Utama <span class="required-mark">*</span></label>
+            <select id="umkmCategory" required>
+              <option value="Kopi Robusta OKU Selatan">Kopi Robusta OKU Selatan</option>
               <option value="Makanan Khas OKUS">Makanan Khas OKUS</option>
               <option value="Jajanan & Camilan">Jajanan &amp; Camilan</option>
-              <option value="Kopi Ranau & Minuman">Kopi Ranau &amp; Minuman</option>
               <option value="Rempah & Hasil Alam">Rempah &amp; Hasil Alam</option>
               <option value="Kriya & Souvenir">Kriya &amp; Souvenir</option>
-              <option value="Produk Digital KBM">Layanan &amp; Digital</option>
+              <option value="Layanan & Digital">Layanan &amp; Digital</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="newProdRegion">Asal Kecamatan di OKUS</label>
-            <select id="newProdRegion">
-              <option value="Banding Agung">Banding Agung (Danau Ranau)</option>
+            <label for="umkmRegion">Asal Kecamatan di OKU Selatan <span class="required-mark">*</span></label>
+            <select id="umkmRegion" required>
               <option value="Muaradua">Muaradua</option>
+              <option value="Banding Agung">Banding Agung (Danau Ranau)</option>
               <option value="Buay Sandang Aji">Buay Sandang Aji</option>
               <option value="Mekakau Ilir">Mekakau Ilir</option>
               <option value="Muaradua Kisam">Muaradua Kisam</option>
               <option value="Buay Rawan">Buay Rawan</option>
-              <option value="Lampung">Perwakilan Lampung</option>
+              <option value="Kecamatan Lainnya di OKUS">Kecamatan Lainnya di OKUS</option>
             </select>
           </div>
         </div>
 
-        <div class="form-row-2">
-          <div class="form-group">
-            <label for="newProdPrice">Harga (Rp)</label>
-            <input type="number" id="newProdPrice" min="1000" step="500" required placeholder="35000" />
-          </div>
-          <div class="form-group">
-            <label for="newProdUnit">Satuan Kemasan</label>
-            <input type="text" id="newProdUnit" required placeholder="Contoh: Kemasan 250g / Toples" />
-          </div>
-        </div>
-
-        <div class="form-row-2">
-          <div class="form-group">
-            <label for="newProdSeller">Nama Toko / UMKM</label>
-            <input type="text" id="newProdSeller" required placeholder="Contoh: Dapur Ranau Berkah" />
-          </div>
-          <div class="form-group">
-            <label for="newProdPhone">No. WhatsApp Penjual (Format: 08xxx)</label>
-            <input type="tel" id="newProdPhone" required placeholder="Contoh: 081273441201" />
-          </div>
-        </div>
-
         <div class="form-group">
-          <label for="newProdImage">URL Foto Produk (Opsional / Biarkan kosong untuk gambar default)</label>
-          <input type="url" id="newProdImage" placeholder="https://... atau biarkan kosong" />
+          <label for="umkmDesc">Rincian Produk yang Ingin Dipromosikan <span class="required-mark">*</span></label>
+          <textarea id="umkmDesc" rows="3" required placeholder="Jelaskan produk unggulan Anda, keistimewaan, kapasitas produksi, dan pengalaman usaha..."></textarea>
         </div>
 
-        <div class="form-group">
-          <label for="newProdDesc">Deskripsi Produk &amp; Keistimewaan</label>
-          <textarea id="newProdDesc" rows="3" required placeholder="Jelaskan cita rasa, bahan alami, daya tahan simpan, dan keistimewaannya..."></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-full">Terbitkan Produk ke OKUS MARKET</button>
+        <button type="submit" class="btn btn-primary btn-full btn-lg" id="submitUmkmBtn">
+          Kirim Pengajuan Pendaftaran UMKM
+        </button>
       </form>
     </div>
   </div>
 
-  <!-- About OKUS Detail Modal -->
+  <!-- 4. Seller Profile Modal -->
+  <div class="modal-backdrop hidden" id="sellerModal" role="dialog" aria-modal="true" aria-labelledby="sellerModalTitle">
+    <div class="modal-card">
+      <button type="button" class="icon-close modal-close" id="closeSellerModalBtn" aria-label="Tutup profil mitra">&times;</button>
+      <div class="seller-profile-modal-head">
+        <span class="seller-profile-avatar" id="modalSellerAvatar">🏪</span>
+        <div>
+          <span class="badge-verify">✓ Terverifikasi di KOL STORE</span>
+          <h3 id="sellerModalTitle">Nama Toko Mitra</h3>
+          <p id="modalSellerLocation">📍 Muaradua, OKU Selatan</p>
+        </div>
+      </div>
+      <p class="seller-profile-bio" id="modalSellerBio">Deskripsi profil toko...</p>
+      <div class="seller-profile-meta">
+        <div><strong>Pemilik:</strong> <span id="modalSellerOwner">-</span></div>
+        <div><strong>Spesialis:</strong> <span id="modalSellerSpecialty">-</span></div>
+        <div><strong>Rating:</strong> <span class="text-gold" id="modalSellerRating">★ 4.9</span></div>
+      </div>
+      <div class="seller-profile-actions">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full" id="modalSellerWaLink">
+          💬 Obrolan WhatsApp Langsung
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. About OKUS Detail Modal -->
   <div class="modal-backdrop hidden" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
     <div class="modal-card modal-lg">
-      <button type="button" class="icon-close modal-close" id="closeAboutModalBtn" aria-label="Tutup modal profil OKUS">&times;</button>
+      <button type="button" class="icon-close modal-close" id="closeAboutModalBtn" aria-label="Tutup profil OKUS">&times;</button>
       <div class="about-modal-content">
-        <span class="badge-gold">Profil Organisasi</span>
-        <h3 id="aboutModalTitle">Keluarga Besar Mahasiswa OKU Selatan (KBM OKUS) Lampung</h3>
+        <span class="badge-gold">Profil &amp; Potensi Daerah</span>
+        <h3 id="aboutModalTitle">Kabupaten Ogan Komering Ulu Selatan (OKU Selatan)</h3>
         <p class="about-lead-text">
-          Didirikan sebagai wadah silaturahmi, advokasi, dan pengabdian mahasiswa perantauan asal Kabupaten Ogan Komering Ulu Selatan yang menempuh pendidikan di berbagai perguruan tinggi di Provinsi Lampung (Universitas Lampung, UIN Raden Intan, Itera, Universitas Malahayati, dll).
+          Dimekarkan pada tahun 2003 dengan ibukota di Muaradua, OKU Selatan dianugerahi kekayaan alam pegunungan Bukit Barisan, sungai-sungai jernih Selabung dan Komering, serta destinasi legendaris Danau Ranau.
         </p>
         <div class="about-features-grid">
           <div class="af-item">
-            <h4>🌿 Potensi Geografis OKU Selatan</h4>
-            <p>Ibukota Muaradua dilintasi Sungai Selabung dan Sungai Komering. Ikon utama <strong>Danau Ranau</strong> seluas 125,9 km² dengan latar megah <strong>Gunung Seminung</strong> menghasilkan kopi robusta bermutu dunia, ikan mujair kumbang air tawar, serta tanah subur untuk pertanian.</p>
+            <h4>🌿 Potensi Kopi Robusta OKU Selatan</h4>
+            <p>OKU Selatan merupakan salah satu lumbung kopi robusta terbesar di Sumatera Selatan. Ditanam di tanah berbukit yang subur, kopi robusta OKU Selatan memiliki aroma kuat, cita rasa seimbang, dan body tebal alami.</p>
           </div>
           <div class="af-item">
-            <h4>🍲 Kekayaan Kuliner Tradisional</h4>
-            <p>Kuliner OKU Selatan dipengaruhi tradisi Suku Daya, Ranau, Kisam, Semende, dan Haji. Menghasilkan sajian legendaris seperti <em>Gulo Puan</em> (manisan susu bangsawan), <em>Lemang Bambu Bakar</em>, <em>Kemplang Tunu</em>, dan <em>Sambal Tempoyak Durian</em>.</p>
+            <h4>🌊 Danau Ranau &amp; Gunung Seminung</h4>
+            <p>Danau Ranau dengan latar Gunung Seminung merupakan identitas visual dan kebanggaan pariwisata daerah. Airnya yang bersih menjadi habitat mujair kumbang air tawar segar khas daerah.</p>
           </div>
           <div class="af-item">
-            <h4>🤝 Misi OKUS MARKET</h4>
-            <p>Menjadi jembatan digital agar produk UMKM pelosok desa di OKU Selatan bisa dibeli dengan mudah oleh masyarakat Lampung, Jabodetabek, dan se-Indonesia dengan transaksi langsung ke nomor WhatsApp petani/penjual.</p>
+            <h4>🍲 Kuliner &amp; Kriya Tradisional</h4>
+            <p>Kekayaan kuliner pusaka seperti lemang bambu bakar, sambal tempoyak durian pedas gurih, manisan gulo puan susu kerbau, serta kerajinan sulam tapis benang emas yang diwariskan turun-temurun.</p>
           </div>
         </div>
         <div class="about-modal-actions">
-          <a href="https://wa.me/6281270008899?text=Halo%20KBM%20OKUS%20Lampung,%20saya%20ingin%20bergabung/berkenalan" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            Hubungi Pengurus KBM OKUS
+          <a href="https://wa.me/6281270008899?text=Halo%20Admin%20KOL%20STORE,%20saya%20ingin%20berkonsultasi%20mengenai%20produk%20OKU%20Selatan" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Hubungi Call Center KOL STORE
           </a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Order / WhatsApp Confirmation Modal -->
+  <!-- 6. Order WhatsApp Summary Confirmation Modal -->
   <div class="modal-backdrop hidden" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
     <div class="modal-card">
       <button type="button" class="icon-close modal-close" id="closeOrderBtn" aria-label="Tutup konfirmasi pesanan">&times;</button>
       <div class="order-success-head">
         <div class="success-check" aria-hidden="true">✓</div>
-        <h3 id="orderTitle">Ringkasan Pesanan Siap!</h3>
-        <p>Pesanan Anda telah disiapkan. Klik tombol di bawah untuk membuka obrolan WhatsApp atau salin ringkasan pesanan.</p>
+        <h3 id="orderTitle">Ringkasan Pesanan Siap Dikirim!</h3>
+        <p>Format pemesanan telah disusun rapi. Klik tombol di bawah untuk membuka obrolan WhatsApp ke penjual.</p>
       </div>
       <pre class="order-summary-box" id="orderSummaryText"></pre>
       <div class="order-modal-actions">
@@ -1072,7 +1041,8 @@
   <!-- Toast Notification -->
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Main JavaScript Application -->
+  <!-- Unified Database & Visitor Storefront Script -->
+  <script src="db.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
