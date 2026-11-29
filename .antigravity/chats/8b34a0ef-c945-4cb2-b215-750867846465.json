@@ -1,0 +1,21 @@
+{
+  "sessionId": "8b34a0ef-c945-4cb2-b215-750867846465",
+  "name": "Buatkan website digital market KBM OKUS",
+  "createdAt": "2026-11-29T06:01:23.588Z",
+  "filename": "8b34a0ef-c945-4cb2-b215-750867846465.json",
+  "geminiStarted": false,
+  "messages": [
+    {
+      "id": "9853d3d3-e949-49c7-ad69-1d5bdb6b35e7",
+      "role": "user",
+      "content": "Buatkan website digital market KBM OKUS Lampung dengan nama OKUS MARKET.\n\nWebsite ini bertujuan mempromosikan dan menampilkan katalog jajanan, makanan khas, produk lokal, serta UMKM dari OKU Selatan.\n\nKonsep desain:\n\n* Modern, premium, profesional, dan estetik.\n* Responsive untuk HP, tablet, dan desktop.\n* Warna dominan hijau emerald, putih, dan aksen gold.\n* Animasi smooth, efek hover, transisi elegan.\n* UI/UX seperti marketplace modern tetapi lebih ringan dan simpel.\n\nFitur website:\n\n1. Homepage dengan hero section yang menarik.\n2. Katalog produk dengan foto, nama, harga, dan deskripsi.\n3. Kategori produk.\n4. Pencarian produk.\n5. Filter kategori.\n6. Detail produk.\n7. Tombol pemesanan langsung ke WhatsApp penjual.\n8. Profil OKUS MARKET.\n9. Profil penjual.\n10. Footer berisi informasi dan sosial media.\n\nGunakan HTML, CSS, dan JavaScript. Buat struktur kode yang rapi dan pisahkan file jika diperlukan.\n\nJangan hanya memberikan tutorial atau contoh kode. Buat langsung seluruh file project, implementasikan website, jalankan, periksa error, dan perbaiki sampai website bisa digunakan.\n\nGunakan data produk contoh terlebih dahulu jika data asli belum tersedia.",
+      "status": "pending",
+      "model": "gemini-3.8-flash-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-11-29T06:01:23.989Z",
+      "sender": "ios",
+      "is_cancelled": false
+    }
+  ]
+}
