@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — KOL STORE | Digital Market OKU Selatan</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+  <!-- Session Validation Guard Script -->
+  <script src="db.js"></script>
+  <script>
+    if (!window.KOL_DB || !window.KOL_DB.auth.isAdminAuthenticated()) {
+      window.location.replace("login.html");
+    }
+  </script>
+
+  <div class="admin-wrapper" id="adminWrapper">
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <!-- Sidebar Brand -->
+      <div class="sidebar-brand">
+        <a href="admin.html" class="brand" aria-label="KOL STORE Admin">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="44" height="44" rx="12" fill="#064E3B"/>
+              <path d="M7 32C12.5 25 18 25 22 28.5C26 32 31.5 32 37 24" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
+              <path d="M12 21L22 12L32 21V33H12V21Z" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="22" cy="20.5" r="3" fill="#D4AF37"/>
+              <path d="M22 6V9M18 7.5L19.5 9.5M26 7.5L24.5 9.5" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">KOL <span class="gold-text">STORE</span></span>
+            <small class="brand-sub">ADMIN DASHBOARD</small>
+          </span>
+        </a>
+        <button type="button" class="btn-close-sidebar" id="closeSidebarBtn" aria-label="Tutup sidebar">&times;</button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="sidebar-nav" aria-label="Navigasi Menu Admin">
+        <div class="nav-group-label">Menu Utama</div>
+        <button type="button" class="sidebar-item active" data-view="dashboard">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9"/>
+            <rect x="14" y="3" width="7" height="5"/>
+            <rect x="14" y="12" width="7" height="9"/>
+            <rect x="3" y="16" width="7" height="5"/>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-view="manage-products">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span>Kelola Produk</span>
+          <span class="badge-count" id="sidebarProdCount">0</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-view="add-product">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          <span>Tambah Produk</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-view="categories">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 9h16"/>
+            <path d="M4 15h16"/>
+            <path d="M10 3L8 21"/>
+            <path d="M16 3l-2 18"/>
+          </svg>
+          <span>Kategori</span>
+        </button>
+
+        <div class="nav-group-label">Mitra &amp; UMKM</div>
+        <button type="button" class="sidebar-item" data-view="sellers">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Data UMKM</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-view="registrations">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+          <span>Pendaftaran UMKM</span>
+          <span class="badge-count badge-warning" id="sidebarRegCount">0</span>
+        </button>
+
+        <div class="nav-group-label">Sistem &amp; Keamanan</div>
+        <button type="button" class="sidebar-item" data-view="supabase-settings">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          </svg>
+          <span>Koneksi Supabase</span>
+        </button>
+
+        <button type="button" class="sidebar-item text-danger" id="logoutSidebarBtn">
+          <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Keluar (Logout)</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <div class="admin-user-pill">
+          <div class="admin-avatar">👑</div>
+          <div class="admin-details">
+            <strong id="sidebarAdminName">Administrator</strong>
+            <small id="sidebarAdminEmail">admin@kolstore.id</small>
+          </div>
+        </div>
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline-white btn-sm btn-full mt-2">
+          <span>Lihat Website Toko ↗</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Admin Main Body -->
+    <div class="admin-main">
+      <!-- Top Navigation Header -->
+      <header class="admin-topbar">
+        <div class="topbar-left-controls">
+          <button type="button" class="btn-toggle-sidebar" id="openSidebarBtn" aria-label="Buka menu navigasi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="topbar-page-info">
+            <h1 class="page-current-title" id="pageTitle">Dashboard</h1>
+            <span class="page-current-subtitle">Pusat kendali dan manajemen katalog KOL STORE</span>
+          </div>
+        </div>
+
+        <div class="topbar-right-controls">
+          <a href="index.html" class="btn btn-gold btn-sm" target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true">🌐</span>
+            <span>Lihat Website Publik</span>
+          </a>
+          <button type="button" class="btn btn-secondary btn-sm" id="topbarLogoutBtn" title="Keluar dari sesi admin">
+            <span>Keluar</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Content Views -->
+      <main class="admin-content">
+        <!-- Toast Feedback -->
+        <div class="admin-toast hidden" id="adminToast" role="alert"></div>
+
+        <!-- ============================================================= -->
+        <!-- VIEW 1: DASHBOARD OVERVIEW -->
+        <!-- ============================================================= -->
+        <section class="admin-view" id="view-dashboard">
+          <!-- Metric Stat Cards -->
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-icon-wrap bg-green-light">📦</div>
+              <div class="stat-body">
+                <span class="stat-label">Total Produk</span>
+                <strong class="stat-value" id="statTotalProducts">0</strong>
+                <span class="stat-sub">Katalog tersimpan</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrap bg-emerald-light">✅</div>
+              <div class="stat-body">
+                <span class="stat-label">Produk Aktif</span>
+                <strong class="stat-value text-emerald" id="statActiveProducts">0</strong>
+                <span class="stat-sub">Tampil di publik</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrap bg-gold-light">⭐</div>
+              <div class="stat-body">
+                <span class="stat-label">Produk Unggulan</span>
+                <strong class="stat-value text-gold" id="statFeaturedProducts">0</strong>
+                <span class="stat-sub">Sorotan beranda</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrap bg-blue-light">🏷️</div>
+              <div class="stat-body">
+                <span class="stat-label">Jumlah Kategori</span>
+                <strong class="stat-value" id="statTotalCategories">0</strong>
+                <span class="stat-sub">Kelompok komoditas</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrap bg-purple-light">🏪</div>
+              <div class="stat-body">
+                <span class="stat-label">Mitra UMKM</span>
+                <strong class="stat-value" id="statTotalSellers">0</strong>
+                <span class="stat-sub">Pelaku usaha terdaftar</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrap bg-amber-light">📝</div>
+              <div class="stat-body">
+                <span class="stat-label">Pendaftaran UMKM</span>
+                <strong class="stat-value text-amber" id="statPendingRegistrations">0</strong>
+                <span class="stat-sub">Perlu ditinjau</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Banner -->
+          <div class="dashboard-banner">
+            <div>
+              <h3 class="banner-title">Kelola Inventaris &amp; Publikasi Produk</h3>
+              <p class="banner-text">Semua penambahan, perubahan harga, foto, maupun penghapusan produk langsung disinkronkan ke katalog website KOL STORE.</p>
+            </div>
+            <div class="banner-btns">
+              <button type="button" class="btn btn-gold" onclick="switchAdminView('add-product')">
+                <span>＋ Tambah Produk Baru</span>
+              </button>
+              <button type="button" class="btn btn-outline-white" onclick="switchAdminView('manage-products')">
+                <span>Buka Tabel Kelola Produk</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dual Column Grid: Produk Terbaru & Ringkasan UMKM -->
+          <div class="dashboard-split-grid">
+            <!-- Left: Produk Terbaru Table -->
+            <div class="admin-card">
+              <div class="card-head-row">
+                <div>
+                  <h3 class="card-title">Produk Terbaru Ditambahkan</h3>
+                  <small class="card-subtitle">5 produk paling mutakhir di database</small>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="switchAdminView('manage-products')">
+                  Lihat Semua
+                </button>
+              </div>
+
+              <div class="table-responsive">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Produk</th>
+                      <th>Kategori</th>
+                      <th>Harga</th>
+                      <th>Stok</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentProductsTableBody">
+                    <tr><td colspan="5" class="text-center py-4">Memuat data produk...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Right: Ringkasan Data UMKM -->
+            <div class="admin-card">
+              <div class="card-head-row">
+                <div>
+                  <h3 class="card-title">Ringkasan Data UMKM OKU Selatan</h3>
+                  <small class="card-subtitle">Sebaran pelaku usaha daerah terdaftar</small>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="switchAdminView('sellers')">
+                  Detail UMKM
+                </button>
+              </div>
+
+              <div class="umkm-summary-list" id="umkmSummaryList">
+                <!-- Injected via JavaScript -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- VIEW 2: KELOLA PRODUK (TABLE + FILTER + ACTIONS) -->
+        <!-- ============================================================= -->
+        <section class="admin-view hidden" id="view-manage-products">
+          <div class="admin-card">
+            <!-- Table Header Toolbar -->
+            <div class="card-head-row flex-wrap gap-3">
+              <div>
+                <h2 class="card-title">Daftar Seluruh Produk KOL STORE</h2>
+                <small class="card-subtitle">Kelola harga, stok, foto, dan status tayang produk di katalog publik</small>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="switchAdminView('add-product')">
+                <span>＋ Tambah Produk Baru</span>
+              </button>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="admin-toolbar">
+              <div class="search-box-admin">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="M20 20l-3.5-3.5"/>
+                </svg>
+                <input type="search" id="productSearchInput" placeholder="Cari nama produk atau nama UMKM..." />
+              </div>
+
+              <div class="filter-controls">
+                <select id="productCategoryFilter" class="select-admin">
+                  <option value="all">Semua Kategori</option>
+                  <!-- Injected via JS -->
+                </select>
+
+                <select id="productStatusFilter" class="select-admin">
+                  <option value="all">Semua Status</option>
+                  <option value="active">Aktif (Tayang)</option>
+                  <option value="inactive">Nonaktif (Draf)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Products Table -->
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th style="width: 70px;">Foto</th>
+                    <th>Nama Produk</th>
+                    <th>Kategori</th>
+                    <th>Harga</th>
+                    <th>Stok</th>
+                    <th>Penjual / Lokasi</th>
+                    <th>Status</th>
+                    <th>Unggulan</th>
+                    <th style="width: 140px; text-align: right;">Aksi Admin</th>
+                  </tr>
+                </thead>
+                <tbody id="productsTableBody">
+                  <tr><td colspan="9" class="text-center py-4">Memuat data produk...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Table Footer Info -->
+            <div class="table-footer-info" id="tableFooterInfo">
+              Menampilkan 0 produk
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- VIEW 3: TAMBAH & EDIT PRODUK FORM -->
+        <!-- ============================================================= -->
+        <section class="admin-view hidden" id="view-add-product">
+          <div class="admin-card max-w-4xl mx-auto">
+            <div class="card-head-row border-bottom pb-3 mb-4">
+              <div>
+                <h2 class="card-title" id="productFormTitle">Tambah Produk Baru</h2>
+                <small class="card-subtitle">Hanya Admin terautentikasi yang dapat menyimpan atau memperbarui produk</small>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="cancelProductEdit()">
+                Batal / Kembali
+              </button>
+            </div>
+
+            <!-- Validation Alert Box -->
+            <div class="form-alert hidden" id="productFormAlert" role="alert"></div>
+
+            <form class="product-admin-form" id="productAdminForm" novalidate>
+              <input type="hidden" id="editProductId" value="" />
+
+              <div class="form-grid-2">
+                <!-- Nama Produk -->
+                <div class="form-group col-span-2">
+                  <label for="formProdName">Nama Produk <span class="required-mark">*</span></label>
+                  <input
+                    type="text"
+                    id="formProdName"
+                    required
+                    placeholder="Contoh: Kopi Robusta Asli OKU Selatan (Petik Merah 250g)"
+                    class="form-control"
+                  />
+                  <small class="form-hint">Gunakan nama yang jelas dan sesuai ketentuan branding OKU Selatan.</small>
+                </div>
+
+                <!-- Kategori -->
+                <div class="form-group">
+                  <label for="formProdCategory">Kategori Produk <span class="required-mark">*</span></label>
+                  <select id="formProdCategory" required class="form-control">
+                    <option value="">-- Pilih Kategori --</option>
+                    <!-- Injected dynamically -->
+                  </select>
+                </div>
+
+                <!-- Harga -->
+                <div class="form-group">
+                  <label for="formProdPrice">Harga Produk (Rp) <span class="required-mark">*</span></label>
+                  <div class="input-prefix-wrap">
+                    <span class="input-prefix">Rp</span>
+                    <input
+                      type="number"
+                      id="formProdPrice"
+                      required
+                      min="100"
+                      step="500"
+                      placeholder="Contoh: 38000"
+                      class="form-control pl- prefix"
+                    />
+                  </div>
+                </div>
+
+                <!-- Stok -->
+                <div class="form-group">
+                  <label for="formProdStock">Stok Tersedia <span class="required-mark">*</span></label>
+                  <input
+                    type="number"
+                    id="formProdStock"
+                    required
+                    min="0"
+                    value="10"
+                    placeholder="10"
+                    class="form-control"
+                  />
+                </div>
+
+                <!-- Status Produk -->
+                <div class="form-group">
+                  <label for="formProdStatus">Status Produk <span class="required-mark">*</span></label>
+                  <select id="formProdStatus" class="form-control">
+                    <option value="active">Aktif (Tampil di Katalog Website)</option>
+                    <option value="inactive">Nonaktif (Disembunyikan dari Publik)</option>
+                  </select>
+                </div>
+
+                <!-- Penjual / Nama UMKM -->
+                <div class="form-group">
+                  <label for="formProdSeller">Nama UMKM / Penjual <span class="required-mark">*</span></label>
+                  <input
+                    type="text"
+                    id="formProdSeller"
+                    required
+                    placeholder="Contoh: Sentra Kopi Robusta OKU Selatan"
+                    class="form-control"
+                  />
+                </div>
+
+                <!-- Lokasi Usaha -->
+                <div class="form-group">
+                  <label for="formProdLocation">Lokasi Usaha di OKU Selatan <span class="required-mark">*</span></label>
+                  <input
+                    type="text"
+                    id="formProdLocation"
+                    required
+                    placeholder="Contoh: Muaradua / Banding Agung / Kab. OKU Selatan"
+                    class="form-control"
+                  />
+                </div>
+
+                <!-- Nomor WhatsApp -->
+                <div class="form-group col-span-2">
+                  <label for="formProdPhone">Nomor WhatsApp Penjual / Admin <span class="required-mark">*</span></label>
+                  <input
+                    type="tel"
+                    id="formProdPhone"
+                    required
+                    placeholder="Contoh: 081273441201 atau 6281273441201"
+                    class="form-control"
+                  />
+                  <small class="form-hint">Nomor ini menjadi tujuan saat pembeli menekan tombol 'Pesan via WhatsApp'.</small>
+                </div>
+
+                <!-- Foto Produk (Upload & URL) -->
+                <div class="form-group col-span-2">
+                  <label>Foto Produk <span class="required-mark">*</span></label>
+                  <div class="photo-uploader-box">
+                    <div class="photo-preview-wrap" id="photoPreviewContainer">
+                      <img src="assets/kopi-roasted-bean.jpg" alt="Preview Foto" id="photoPreviewImg" />
+                    </div>
+
+                    <div class="photo-controls">
+                      <div class="upload-btn-row">
+                        <label class="btn btn-secondary btn-sm cursor-pointer">
+                          <span>📁 Unggah File Gambar (JPG / PNG / WEBP)</span>
+                          <input type="file" id="photoFileInput" accept="image/jpeg,image/png,image/webp" class="sr-only" />
+                        </label>
+                        <span class="text-muted small">atau masukkan URL gambar di bawah:</span>
+                      </div>
+
+                      <input
+                        type="url"
+                        id="formProdImageUrl"
+                        placeholder="https://... atau assets/kopi-roasted-bean.jpg"
+                        class="form-control mt-2"
+                        value="assets/kopi-roasted-bean.jpg"
+                      />
+
+                      <!-- Quick Presets -->
+                      <div class="preset-photos-strip">
+                        <span class="preset-label">Pilihan Cepat Foto Asli:</span>
+                        <button type="button" class="preset-chip" onclick="setPresetPhoto('assets/kopi-roasted-bean.jpg')">Biji Robusta Sangrai</button>
+                        <button type="button" class="preset-chip" onclick="setPresetPhoto('assets/kopi-green-bean.jpg')">Green Bean Robusta</button>
+                        <button type="button" class="preset-chip" onclick="setPresetPhoto('assets/kopi-bubuk.jpg')">Kopi Bubuk Halus</button>
+                        <button type="button" class="preset-chip" onclick="setPresetPhoto('assets/kebun-kopi-okus.jpg')">Kebun Kopi OKUS</button>
+                        <button type="button" class="preset-chip" onclick="setPresetPhoto('assets/hero-market.jpg')">Danau Ranau Visual</button>
+                        <button type="button" class="preset-chip" onclick="setPresetPhoto('assets/umkm-kriya.jpg')">Kerajinan Kriya</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Deskripsi Produk -->
+                <div class="form-group col-span-2">
+                  <label for="formProdDesc">Deskripsi Produk &amp; Keunggulan <span class="required-mark">*</span></label>
+                  <textarea
+                    id="formProdDesc"
+                    rows="4"
+                    required
+                    placeholder="Jelaskan karakteristik produk, berat bersih, keaslian, daya simpan, dan keunggulannya..."
+                    class="form-control"
+                  ></textarea>
+                </div>
+
+                <!-- Checkbox Produk Unggulan -->
+                <div class="form-group col-span-2">
+                  <label class="checkbox-container">
+                    <input type="checkbox" id="formProdFeatured" />
+                    <span class="checkbox-box"></span>
+                    <span class="checkbox-text">
+                      <strong>Tandai sebagai Produk Unggulan (Featured)</strong>
+                      <small class="d-block text-muted">Produk unggulan akan ditampilkan di sorotan beranda utama.</small>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Form Buttons -->
+              <div class="form-action-row border-top pt-4 mt-4">
+                <button type="submit" class="btn btn-primary btn-lg" id="saveProductBtn">
+                  <span id="saveBtnText">Simpan Produk ke Database</span>
+                  <span class="spinner hidden" id="saveSpinner"></span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-lg" onclick="cancelProductEdit()">
+                  Batal
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- VIEW 4: KATEGORI -->
+        <!-- ============================================================= -->
+        <section class="admin-view hidden" id="view-categories">
+          <div class="admin-card">
+            <div class="card-head-row mb-4">
+              <div>
+                <h2 class="card-title">Kategori Produk KOL STORE</h2>
+                <small class="card-subtitle">Daftar kelompok komoditas UMKM Kabupaten OKU Selatan</small>
+              </div>
+            </div>
+
+            <div class="category-admin-grid" id="categoryAdminGrid">
+              <!-- Injected via JavaScript -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- VIEW 5: DATA UMKM -->
+        <!-- ============================================================= -->
+        <section class="admin-view hidden" id="view-sellers">
+          <div class="admin-card">
+            <div class="card-head-row mb-4">
+              <div>
+                <h2 class="card-title">Data Mitra UMKM Terverifikasi</h2>
+                <small class="card-subtitle">Informasi profil produsen, kelompok tani, dan perajin lokal OKU Selatan</small>
+              </div>
+            </div>
+
+            <div class="seller-admin-grid" id="sellerAdminGrid">
+              <!-- Injected via JavaScript -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- VIEW 6: PENDAFTARAN UMKM (REVIEW QUEUE) -->
+        <!-- ============================================================= -->
+        <section class="admin-view hidden" id="view-registrations">
+          <div class="admin-card">
+            <div class="card-head-row mb-4">
+              <div>
+                <h2 class="card-title">Antrean Pendaftaran UMKM Baru</h2>
+                <small class="card-subtitle">Pengajuan dari masyarakat/pelaku UMKM yang masuk melalui website publik</small>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Nama Toko / Usaha</th>
+                    <th>Pemilik</th>
+                    <th>WhatsApp</th>
+                    <th>Kategori</th>
+                    <th>Lokasi</th>
+                    <th>Status</th>
+                    <th>Aksi Admin</th>
+                  </tr>
+                </thead>
+                <tbody id="registrationsTableBody">
+                  <tr><td colspan="8" class="text-center py-4">Memuat antrean pendaftaran...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- VIEW 7: KONEKSI SUPABASE (OPSIONAL) -->
+        <!-- ============================================================= -->
+        <section class="admin-view hidden" id="view-supabase-settings">
+          <div class="admin-card max-w-2xl mx-auto">
+            <div class="card-head-row mb-3">
+              <div>
+                <h2 class="card-title">Koneksi Supabase (Opsional)</h2>
+                <small class="card-subtitle">Hubungkan akun Supabase untuk sinkronisasi cloud database &amp; Storage</small>
+              </div>
+            </div>
+
+            <div class="info-alert mb-4">
+              <strong>ℹ️ Status Database:</strong> Saat ini sistem berjalan dengan <em>Unified Persistent Engine</em> internal yang aman dengan hashing SHA-256 dan RLS. Anda dapat menghubungkan proyek Supabase jika ingin sinkronisasi multi-admin melalui cloud.
+            </div>
+
+            <form id="supabaseConfigForm">
+              <div class="form-group mb-3">
+                <label for="sbUrl">Supabase Project URL</label>
+                <input type="url" id="sbUrl" placeholder="https://xxxxxxxx.supabase.co" class="form-control" />
+              </div>
+
+              <div class="form-group mb-3">
+                <label for="sbAnonKey">Supabase Anon Public Key</label>
+                <input type="text" id="sbAnonKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="form-control" />
+              </div>
+
+              <div class="form-group mb-4">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="sbEnabled" />
+                  <span class="checkbox-box"></span>
+                  <span class="checkbox-text"><strong>Aktifkan Koneksi Supabase</strong></span>
+                </label>
+              </div>
+
+              <div class="form-action-row">
+                <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+                <a href="supabase-schema.sql" download="supabase-schema.sql" class="btn btn-secondary">
+                  📥 Unduh File Skema SQL (supabase-schema.sql)
+                </a>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ============================================================= -->
+  <!-- MODAL: KONFIRMASI HAPUS PRODUK (ADMIN ONLY) -->
+  <!-- ============================================================= -->
+  <div class="modal-backdrop hidden" id="deleteConfirmModal" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card modal-confirm">
+      <div class="delete-icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="36" height="36">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+
+      <h3 class="delete-title" id="deleteModalTitle">Konfirmasi Hapus Produk</h3>
+      <p class="delete-message">
+        Apakah Anda yakin ingin menghapus produk ini? Data produk yang dihapus tidak dapat dikembalikan.
+      </p>
+
+      <!-- Target Product Preview -->
+      <div class="delete-target-preview" id="deleteTargetPreview">
+        <img src="assets/kopi-roasted-bean.jpg" alt="Target" id="deleteTargetImg" />
+        <div>
+          <strong id="deleteTargetName">Nama Produk</strong>
+          <small id="deleteTargetCategory">Kategori</small>
+          <span class="delete-target-price" id="deleteTargetPrice">Rp 0</span>
+        </div>
+      </div>
+
+      <input type="hidden" id="deleteTargetId" value="" />
+
+      <div class="delete-action-row">
+        <button type="button" class="btn btn-secondary btn-lg" id="cancelDeleteBtn">Batal</button>
+        <button type="button" class="btn btn-danger btn-lg" id="confirmDeleteBtn">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin JavaScript Controller -->
+  <script src="admin.js"></script>
+</body>
+</html>
