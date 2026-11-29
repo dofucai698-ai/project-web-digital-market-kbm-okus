@@ -40,6 +40,18 @@
       "created_at": "2026-11-29T07:40:35.129Z",
       "sender": "ios",
       "is_cancelled": false
+    },
+    {
+      "id": "e6ce1c89-1594-4c21-af30-1f37ef6ca51e",
+      "role": "agent",
+      "content": "**Ya, produk bisa ditambah dan dikurangi.** \n\nTergantung dari sisi mana yang Anda maksud, berikut penjelasannya:\n\n---\n\n### 1. Di Sisi Pembeli (Keranjang Belanja)\n* **Menambah Produk / Kuantitas:**\n  * Di katalog produk, klik ikon keranjang pada produk yang diinginkan.\n  * Di jendela **Detail Produk**, Anda bisa menekan tombol **`+`** untuk menentukan jumlah item, lalu klik **\"Tambah ke Keranjang\"**.\n  * Di dalam menu **Keranjang Belanja** (ikon keranjang di pojok kanan atas), Anda bisa menekan tombol **`+`** untuk menambah kuantitas pesanan.\n* **Mengurangi / Menghapus Produk:**\n  * Di dalam menu keranjang, tekan tombol **`−`** untuk mengurangi jumlah produk.\n  * Jika kuantitas dikurangi hingga **0** atau Anda menekan tombol merah **\"Hapus\"**, produk tersebut akan langsung dikeluarkan dari keranjang belanja.\n\n---\n\n### 2. Di Sisi Penjual (Etalase & Katalog Toko)\n* **Menambah Produk Baru ke Katalog:**\n  * Sudah tersedia melalui tombol **\"+ Daftar UMKM\"** di bagian atas (header) atau tombol **\"Daftarkan Produk Anda\"** di bagian bawah halaman.\n  * Mitra UMKM dapat mengisi nama produk, kategori, harga, asal kecamatan di OKU Selatan, nomor WhatsApp, foto, dan deskripsi produk. Setelah disimpan, produk akan langsung tampil di etalase katalog.\n* **Mengurangi / Menghapus Produk dari Katalog:**\n  * Saat ini produk katalog tersimpan di penyimpanan lokal (*localStorage*) dan belum memiliki tombol langsung \"Hapus / Nonaktifkan Produk\" pada kartu produk.\n\n---\n\n> **Ingin ditambahkan fitur pengelolaan katalog?**  \n> Jika yang Anda maksud adalah fitur untuk **menghapus produk dari katalog**, **mengubah stok produk**, atau **mengedit data produk**, kabari saja agar dapat langsung dibuatkan!",
+      "status": "completed",
+      "model": "gemini-3.8-flash-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": "030733fe-2fdc-46a9-b526-22f578861728",
+      "created_at": "2026-11-29T07:42:04.298Z",
+      "sender": "macOS",
+      "is_cancelled": false
     }
   ]
 }
