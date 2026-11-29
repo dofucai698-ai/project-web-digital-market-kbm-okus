@@ -4,5 +4,18 @@
   "createdAt": "2026-11-29T05:56:29.078Z",
   "filename": "3ae2d1ba-3c51-4932-98b4-43fddf99a6cc.json",
   "geminiStarted": false,
-  "messages": []
+  "messages": [
+    {
+      "id": "00be3017-4557-421d-b408-8762e68d5e8f",
+      "role": "user",
+      "content": "Project web digital market KBM OKUS LAMPUNG",
+      "status": "pending",
+      "model": "gemini-3.8-flash-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-11-29T05:57:22.227Z",
+      "sender": "ios",
+      "is_cancelled": false
+    }
+  ]
 }
